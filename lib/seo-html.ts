@@ -70,11 +70,15 @@ function renderStaticFallbackBody(
           </div>
         </header>
         <main style="max-width:1152px;margin:0 auto;padding:40px 24px;">
+          <div role="note" style="background:#0f172a;color:#fff;border:1px solid #34d399;border-radius:16px;padding:16px 20px;margin-bottom:24px;">
+            <strong style="display:block;font-size:15px;">KRA Ushuru Mashinani Service Partner</strong>
+            <span style="font-size:13px;color:#cbd5e1;">Official taxpayer support desk by ${escapeHtml(SITE_CONFIG.BUSINESS_NAME)} · ${escapeHtml(SITE_CONFIG.BUSINESS_LOCATION)}</span>
+          </div>
           <h1>KRA Services in Kenya Made Easier</h1>
           <p style="font-size:17px;color:#334155;max-width:720px;">Get assistance with KRA PIN registration, PIN retrieval, KRA email changes, nil returns, P9 returns, Tax Compliance Certificates, eTIMS onboarding and other tax services.</p>
           <p style="font-size:14px;color:#475569;">${escapeHtml(SITE_CONFIG.BUSINESS_HOURS)} · ${escapeHtml(status.label)}</p>
           <p style="margin:20px 0;">
-            <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}" style="color:#1d4ed8;font-weight:600;">Verify your KRA PIN &amp; details with Mwash KRA Checker</a>
+            <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}" style="color:#1d4ed8;font-weight:600;">Verify your KRA PIN in Mwash KRA Checker</a>
           </p>
           <section>
             <h2>KRA Services We Offer</h2>
@@ -111,7 +115,7 @@ function renderStaticFallbackBody(
       <p>
         <a href="${escapeHtml(getWhatsAppUrl(service.name))}">Get Assistance on WhatsApp</a>
         &nbsp;·&nbsp;
-        <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}">Verify via Mwash KRA Checker</a>
+        <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}">Verify your KRA PIN in Mwash KRA Checker</a>
       </p>
       <h2>Who Is This Service For?</h2>
       <ul>${service.who.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>

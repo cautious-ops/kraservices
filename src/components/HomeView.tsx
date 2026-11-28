@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   ChevronDown,
   Clock,
   MapPin,
@@ -54,10 +55,10 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-slate-950 py-12 text-white sm:py-20">
+      <section className="relative overflow-hidden bg-slate-950 py-10 text-white sm:py-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.26),transparent_44%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.12),transparent_38%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.26),transparent_44%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.14),transparent_38%)]"
         />
         <div
           aria-hidden="true"
@@ -65,17 +66,38 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
         />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Prominent KRA Ushuru Mashinani Service Partner Notice */}
+          <div
+            role="note"
+            aria-label="KRA Ushuru Mashinani Service Partner notice"
+            className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-emerald-400/25 bg-gradient-to-r from-emerald-500/12 via-slate-900/90 to-blue-500/12 p-4 shadow-lg shadow-black/20 backdrop-blur-md sm:mb-10 sm:flex-row sm:items-center sm:p-5"
+          >
+            <div className="flex items-start gap-3.5 sm:items-center">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
+                <BadgeCheck className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-extrabold tracking-tight text-white sm:text-base">
+                  KRA Ushuru Mashinani Service Partner
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  Official taxpayer support desk by {SITE_CONFIG.BUSINESS_NAME}
+                  <span className="mx-2 text-slate-500" aria-hidden="true">
+                    ·
+                  </span>
+                  {SITE_CONFIG.BUSINESS_LOCATION} &amp; nationwide online assistance
+                </p>
+              </div>
+            </div>
+
+            <span className="font-mono text-xs font-medium text-emerald-300 tabular-nums sm:text-right">
+              {businessStatus.label} · {businessStatus.nairobiTime}
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="flex flex-col justify-center lg:col-span-7">
-              <p className="text-xs font-semibold tracking-wide text-emerald-400 sm:text-sm">
-                KRA Ushuru Mashinani Service Partner
-                <span className="mx-2 text-slate-600" aria-hidden="true">
-                  ·
-                </span>
-                <span className="font-medium text-slate-300">{SITE_CONFIG.BUSINESS_LOCATION}</span>
-              </p>
-
-              <h1 className="mt-3 text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
                 KRA Services in Kenya Made Easier
               </h1>
 
@@ -110,7 +132,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                   >
-                    <span>KRA Checker</span>
+                    <span>KRA PIN Checker</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -298,13 +320,14 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
           {/* Mwash KRA Checker Cross-Link Callout */}
           <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-800 bg-slate-950 p-6 text-white sm:flex-row sm:items-center sm:p-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold text-emerald-400">Online Verification Tool</p>
+              <p className="text-xs font-semibold text-emerald-400">Online KRA PIN Verification</p>
               <h3 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                Verify Your KRA Details with Mwash KRA Checker
+                Verify Your KRA PIN in Mwash KRA Checker
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                Confirm your KRA PIN, check registration details, or verify taxpayer compliance
-                status before filing returns or applying for a Tax Compliance Certificate.
+                Verify your KRA PIN validity, confirm taxpayer registration details, and check
+                status in our KRA PIN Checker before filing returns or applying for a Tax
+                Compliance Certificate.
               </p>
             </div>
             <a
@@ -313,7 +336,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               rel="noopener noreferrer"
               className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
             >
-              <span>Open KRA Checker</span>
+              <span>Check KRA PIN</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -450,7 +473,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Verification Tool</dt>
+                  <dt className="text-slate-500">KRA PIN Verification</dt>
                   <dd>
                     <a
                       href={SITE_CONFIG.KRA_CHECKER_URL}
@@ -458,7 +481,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                       rel="noopener noreferrer"
                       className="font-semibold text-blue-700 hover:underline underline-offset-4"
                     >
-                      Mwash KRA Checker
+                      KRA PIN Checker
                     </a>
                   </dd>
                 </div>

@@ -1,4 +1,11 @@
-import { ArrowRight, ArrowUpRight, ChevronDown, Clock, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  ChevronDown,
+  Clock,
+  MessageCircle,
+} from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 import {
   SITE_CONFIG,
@@ -62,6 +69,30 @@ export function ServiceDetailView({
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"
         />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Prominent KRA Ushuru Mashinani Service Partner Notice */}
+          <div
+            role="note"
+            aria-label="KRA Ushuru Mashinani Service Partner notice"
+            className="mb-7 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-400/25 bg-gradient-to-r from-emerald-500/12 via-slate-900/90 to-blue-500/12 p-4 backdrop-blur-md sm:mb-9 sm:flex-row sm:items-center sm:px-5 sm:py-4"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
+                <BadgeCheck className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-extrabold tracking-tight text-white">
+                  KRA Ushuru Mashinani Service Partner
+                </p>
+                <p className="text-xs text-slate-300">
+                  {SITE_CONFIG.SITE_NAME} · Guided taxpayer assistance across Kenya
+                </p>
+              </div>
+            </div>
+            <span className="font-mono text-xs font-medium text-emerald-300 tabular-nums sm:text-right">
+              {businessStatus.label} · {businessStatus.nairobiTime}
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="flex flex-col justify-center lg:col-span-8">
               <p className="text-xs font-semibold tracking-wide text-emerald-400 sm:text-sm">
@@ -105,7 +136,7 @@ export function ServiceDetailView({
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:text-white"
                   >
-                    <span>KRA Checker</span>
+                    <span>KRA PIN Checker</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -193,14 +224,14 @@ export function ServiceDetailView({
                   </ul>
                   <p className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-500">
                     Requirements can vary depending on your taxpayer profile and the specific KRA
-                    process involved. You can also verify your KRA PIN details on{' '}
+                    process involved. You can verify your KRA PIN in the{' '}
                     <a
                       href={SITE_CONFIG.KRA_CHECKER_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-blue-700 hover:underline underline-offset-4"
                     >
-                      Mwash KRA Checker
+                      Mwash KRA PIN Checker
                     </a>
                     .
                   </p>
@@ -295,7 +326,7 @@ export function ServiceDetailView({
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white sm:w-auto"
                   >
-                    <span>Verify on KRA Checker</span>
+                    <span>Check KRA PIN</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -336,7 +367,7 @@ export function ServiceDetailView({
                     rel="noopener noreferrer"
                     className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100"
                   >
-                    <span>Open KRA Checker</span>
+                    <span>Check KRA PIN</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
