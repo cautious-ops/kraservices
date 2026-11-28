@@ -341,7 +341,7 @@ export function ServiceDetailView({
               </div>
 
               {/* Quick Request Form */}
-              <div id="request">
+              <div id="request" className="scroll-mt-24">
                 <QuickRequestForm services={allServices} defaultSlug={service.slug} />
               </div>
             </div>
@@ -358,7 +358,14 @@ export function ServiceDetailView({
                   </span>
                 </div>
 
-                <div className="mt-5 space-y-3">
+                <div className="mt-5 space-y-2.5">
+                  <a
+                    href="#request"
+                    className="flex min-h-[46px] w-full items-center justify-center rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-slate-800"
+                  >
+                    Submit Service Details
+                  </a>
+
                   <a
                     href={getWhatsAppUrl(service.name)}
                     target="_blank"

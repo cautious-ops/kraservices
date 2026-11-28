@@ -84,9 +84,12 @@ async function ensureTables(pool: Pool): Promise<void> {
       service_name VARCHAR(180) NOT NULL,
       client_name VARCHAR(120) NOT NULL,
       phone VARCHAR(32) NOT NULL,
+      details JSONB NOT NULL DEFAULT '{}'::jsonb,
       notes TEXT DEFAULT '',
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    ALTER TABLE service_inquiries ADD COLUMN IF NOT EXISTS details JSONB NOT NULL DEFAULT '{}'::jsonb;
   `);
 
   globalThis.__mwashSchemaReady = true;
@@ -192,6 +195,7 @@ export interface InquiryPayload {
   serviceName: string;
   clientName: string;
   phone: string;
+  details?: Record<string, string>;
   notes?: string;
 }
 
@@ -209,8 +213,8 @@ export async function saveServiceInquiry(
     await ensureTables(pool);
     await pool.query(
       `
-        INSERT INTO service_inquiries (reference_code, service_slug, service_name, client_name, phone, notes)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        INSERT INTO service_inquiries (reference_code, service_slug, service_name, client_name, phone, details, notes)
+        VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7)
       `,
       [
         referenceCode,
@@ -218,6 +222,7 @@ export async function saveServiceInquiry(
         payload.serviceName,
         payload.clientName,
         payload.phone,
+        JSON.stringify(payload.details ?? {}),
         payload.notes ?? '',
       ]
     );

@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS service_inquiries (
   service_name VARCHAR(180) NOT NULL,
   client_name VARCHAR(120) NOT NULL,
   phone VARCHAR(32) NOT NULL,
+  details JSONB NOT NULL DEFAULT '{}'::jsonb,
   notes TEXT DEFAULT '',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
