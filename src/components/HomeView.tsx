@@ -1,0 +1,476 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Clock,
+  MapPin,
+  MessageCircle,
+  Search,
+  ShieldCheck,
+  Smartphone,
+} from 'lucide-react';
+import { useMemo, useState, type MouseEvent } from 'react';
+import {
+  HOME_FAQS,
+  SERVICE_CATEGORIES,
+  SITE_CONFIG,
+  getWhatsAppUrl,
+  type BusinessStatus,
+  type KraService,
+} from '../data/services.ts';
+import { QuickRequestForm } from './QuickRequestForm.tsx';
+import { ServiceIcon } from './ServiceIcon.tsx';
+
+interface HomeViewProps {
+  services: KraService[];
+  businessStatus: BusinessStatus;
+  onNavigate: (path: string) => void;
+}
+
+export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps) {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All Services');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const filteredServices = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return services.filter((service) => {
+      const matchesCategory =
+        selectedCategory === 'All Services' || service.category === selectedCategory;
+      const matchesSearch =
+        !q ||
+        service.name.toLowerCase().includes(q) ||
+        service.intro.toLowerCase().includes(q) ||
+        service.category.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }, [services, selectedCategory, searchQuery]);
+
+  const handleServiceClick = (event: MouseEvent<HTMLAnchorElement>, slug: string) => {
+    event.preventDefault();
+    onNavigate(`/${slug}`);
+  };
+
+  return (
+    <>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-slate-950 py-12 text-white sm:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.26),transparent_44%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.12),transparent_38%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"
+        />
+
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="flex flex-col justify-center lg:col-span-7">
+              <p className="text-xs font-semibold tracking-wide text-emerald-400 sm:text-sm">
+                KRA Ushuru Mashinani Service Partner
+                <span className="mx-2 text-slate-600" aria-hidden="true">
+                  ·
+                </span>
+                <span className="font-medium text-slate-300">{SITE_CONFIG.BUSINESS_LOCATION}</span>
+              </p>
+
+              <h1 className="mt-3 text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                KRA Services in Kenya Made Easier
+              </h1>
+
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
+                Get fast, reliable assistance with KRA PIN registration, PIN retrieval, iTax email
+                changes, nil returns, P9 returns, Tax Compliance Certificates, and eTIMS onboarding.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-150 hover:bg-emerald-500 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+
+                <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center">
+                  <a
+                    href="#services"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-slate-500 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <span>View Services</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={SITE_CONFIG.KRA_CHECKER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                  >
+                    <span>KRA Checker</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Architectural Rate & Operating Hours Panel */}
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/85 p-6 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-8 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-300 sm:text-sm">
+                  <span className="inline-flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    <span>{SITE_CONFIG.BUSINESS_HOURS}</span>
+                  </span>
+                </div>
+
+                <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-slate-800/80 pb-5">
+                  <div>
+                    <p className="text-xs font-medium text-slate-400">Assistance from</p>
+                    <div className="mt-1 font-mono text-4xl font-extrabold tracking-tight text-white tabular-nums sm:text-5xl">
+                      KES 100
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs font-medium text-slate-400">Catalog</p>
+                    <p className="mt-1 font-mono text-lg font-bold text-slate-200 tabular-nums">
+                      {services.length} Services
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                  Transparent, affordable cyber assistance for individuals, sole traders, and
+                  companies across Kenya.
+                </p>
+              </div>
+
+              <div className="mt-6 rounded-xl border border-slate-800/90 bg-slate-950/60 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span
+                    className={`font-semibold ${
+                      businessStatus.isOpen ? 'text-emerald-400' : 'text-amber-300'
+                    }`}
+                  >
+                    {businessStatus.label}
+                  </span>
+                  <span className="font-mono text-xs text-slate-400 tabular-nums">
+                    {businessStatus.nairobiTime}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-slate-400">
+                  Operated by {SITE_CONFIG.BUSINESS_NAME} · All 47 counties online
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Catalog Section */}
+      <section id="services" className="py-12 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="text-balance text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                KRA Services We Offer
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Tap any service to view exact fees, document requirements, step-by-step process, and
+                frequently asked questions.
+              </p>
+            </div>
+
+            {/* Instant Search */}
+            <div className="relative w-full lg:w-80">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <label htmlFor="service-search" className="sr-only">
+                Search KRA services
+              </label>
+              <input
+                id="service-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search e.g. eTIMS, P9, TCC, PIN..."
+                className="w-full min-h-[48px] rounded-xl border border-slate-200 bg-white pr-4 pl-10 text-base text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 sm:text-sm"
+              />
+            </div>
+          </div>
+
+          {/* Mobile-first Edge-Bleed Swipeable Category Tabs */}
+          <div className="-mx-4 mt-6 px-4 sm:mx-0 sm:mt-7 sm:px-0">
+            <div
+              role="tablist"
+              aria-label="Filter KRA services by category"
+              className="flex snap-x gap-1.5 overflow-x-auto rounded-xl border border-slate-200/80 bg-slate-100/90 p-1.5"
+            >
+              {SERVICE_CATEGORIES.map((category) => {
+                const active = selectedCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`min-h-[42px] snap-start whitespace-nowrap shrink-0 rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-150 sm:text-sm ${
+                      active
+                        ? 'bg-white text-slate-950 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {filteredServices.length === 0 ? (
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center">
+              <p className="text-base font-semibold text-slate-900">
+                No matching KRA service found
+              </p>
+              <p className="mt-1 text-sm text-slate-600">
+                Try clearing your search or switching back to all services.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory('All Services');
+                }}
+                className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+              >
+                Show All Services
+              </button>
+            </div>
+          ) : (
+            <div className="mt-6 grid grid-cols-1 gap-3.5 sm:mt-8 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {filteredServices.map((service) => (
+                <article
+                  key={service.slug}
+                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md hover:shadow-slate-900/5 active:scale-[0.99] sm:p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs font-medium text-slate-500">{service.category}</span>
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                        <ServiceIcon icon={service.icon} className="h-5 w-5" />
+                      </div>
+                    </div>
+
+                    <h3 className="mt-3.5 text-lg font-bold tracking-tight text-slate-900">
+                      <a
+                        href={`/${service.slug}`}
+                        onClick={(e) => handleServiceClick(e, service.slug)}
+                        className="after:absolute after:inset-0 hover:text-blue-700 focus-visible:outline-none"
+                      >
+                        {service.name}
+                      </a>
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{service.intro}</p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                    <span className="font-mono text-base font-bold text-slate-950 tabular-nums">
+                      KES {service.price.toLocaleString('en-KE')}
+                    </span>
+
+                    <span className="inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white sm:text-sm">
+                      <span>View Service</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {/* Mwash KRA Checker Cross-Link Callout */}
+          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-800 bg-slate-950 p-6 text-white sm:flex-row sm:items-center sm:p-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold text-emerald-400">Online Verification Tool</p>
+              <h3 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                Verify Your KRA Details with Mwash KRA Checker
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                Confirm your KRA PIN, check registration details, or verify taxpayer compliance
+                status before filing returns or applying for a Tax Compliance Certificate.
+              </p>
+            </div>
+            <a
+              href={SITE_CONFIG.KRA_CHECKER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+            >
+              <span>Open KRA Checker</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Use Mwash Cyber */}
+      <section className="border-y border-slate-200 bg-white py-12 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-balance text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Why Use Mwash Cyber?
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              Convenient assistance for taxpayers and businesses looking for help with common KRA
+              processes.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 text-lg font-bold text-slate-900">01. Local Assistance</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Based in Nairobi and serving taxpayers across Kenya through online and assisted
+                services.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                <Smartphone className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 text-lg font-bold text-slate-900">02. WhatsApp Support</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Contact us directly through WhatsApp to ask about the service you need.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 text-lg font-bold text-slate-900">03. Straightforward Process</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                We explain the information required and assist you through the applicable process.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Common KRA Questions (SEO FAQ Section) */}
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-balance text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Frequently Asked Questions About KRA Services in Kenya
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              Quick answers on KRA PIN registration, nil returns, verification, and service fees.
+            </p>
+          </div>
+
+          <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            {HOME_FAQS.map((faq, index) => {
+              const isOpen = openFaqIndex === index;
+              return (
+                <div key={faq.q} className="px-5 py-3.5 sm:px-8 sm:py-4">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                    className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left"
+                  >
+                    <h3 className="text-sm font-bold text-slate-900 sm:text-base">{faq.q}</h3>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-150 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <p
+                    className={`mt-2 pb-1 text-sm leading-relaxed text-slate-600 sm:text-base ${
+                      isOpen ? 'block' : 'sr-only'
+                    }`}
+                  >
+                    {faq.a}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Request Assistance Section */}
+      <section id="request" className="border-t border-slate-200 bg-white py-12 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+            <div className="lg:col-span-5">
+              <h2 className="text-balance text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                Start Your KRA Request Online
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Prefer to organize your request before messaging? Pick the service you need and we
+                will prepare a direct WhatsApp message with a tracking reference.
+              </p>
+
+              <dl className="mt-6 space-y-3.5 border-t border-slate-200 pt-5 text-sm sm:mt-8 sm:pt-6">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">Service Fees</dt>
+                  <dd className="font-mono font-semibold text-slate-900 tabular-nums">
+                    KES 100 – KES 500
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">Operating Hours</dt>
+                  <dd className="text-right font-medium text-slate-900">
+                    {SITE_CONFIG.BUSINESS_HOURS}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">Current Status</dt>
+                  <dd
+                    className={`font-semibold ${
+                      businessStatus.isOpen ? 'text-emerald-700' : 'text-amber-700'
+                    }`}
+                  >
+                    {businessStatus.label} ({businessStatus.nairobiTime})
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-500">Verification Tool</dt>
+                  <dd>
+                    <a
+                      href={SITE_CONFIG.KRA_CHECKER_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-blue-700 hover:underline underline-offset-4"
+                    >
+                      Mwash KRA Checker
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="lg:col-span-7">
+              <QuickRequestForm services={services} />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

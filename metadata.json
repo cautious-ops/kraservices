@@ -1,0 +1,6 @@
+{
+  "name": "Mwash Cyber — KRA Services Kenya",
+  "description": "Fast, mobile-friendly KRA services portal for PIN registration, email change, nil returns, P9 returns, TCC, waiver applications, and eTIMS onboarding in Kenya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
