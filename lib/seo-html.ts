@@ -121,6 +121,7 @@ function renderStaticFallbackBody(
       <ul>${service.who.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
       <h2>What You May Need</h2>
       <ul>${service.requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+      <p>Don&apos;t have your KRA PIN? <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}">Check and verify your KRA PIN using your National ID in Mwash KRA PIN Checker</a>.</p>
       <h2>How the Service Works</h2>
       <ol>${service.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
       <h2>Frequently Asked Questions</h2>

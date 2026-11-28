@@ -222,19 +222,27 @@ export function ServiceDetailView({
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  <p className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-500">
-                    Requirements can vary depending on your taxpayer profile and the specific KRA
-                    process involved. You can verify your KRA PIN in the{' '}
+
+                  <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-blue-200/80 bg-blue-50/70 p-4 sm:flex-row sm:items-center sm:p-5">
+                    <div>
+                      <p className="text-sm font-bold text-slate-900">
+                        Don&apos;t have your KRA PIN?
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                        Check and verify your KRA PIN using your National ID in our KRA PIN Checker,
+                        or apply for a new PIN if you have never registered.
+                      </p>
+                    </div>
                     <a
                       href={SITE_CONFIG.KRA_CHECKER_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-blue-700 hover:underline underline-offset-4"
+                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-600 sm:text-sm"
                     >
-                      Mwash KRA PIN Checker
+                      <span>Check KRA PIN with ID</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-                    .
-                  </p>
+                  </div>
                 </div>
               </div>
 

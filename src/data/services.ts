@@ -46,8 +46,8 @@ export const HOME_FAQS: ServiceFaq[] = [
     a: 'Mwash Cyber assists individuals and businesses across Kenya with KRA PIN registration, KRA PIN retrieval, KRA iTax email changes, nil returns, P9 returns, individual and business income tax returns, company annual returns, Tax Compliance Certificates (TCC), penalty waiver requests, and eTIMS onboarding.',
   },
   {
-    q: 'How can I check my KRA PIN or taxpayer details before filing?',
-    a: 'You can verify your KRA PIN and taxpayer status online using the Mwash KRA Checker at https://krachecker.mwashcyber.co.ke/ or contact our Nairobi team on WhatsApp for guided assistance.',
+    q: 'How can I check my KRA PIN using my National ID if I do not have it?',
+    a: 'If you do not have or cannot remember your KRA PIN, you can verify and check your KRA PIN using your National ID in the Mwash KRA PIN Checker at https://krachecker.mwashcyber.co.ke/, or request our KRA PIN Retrieval or KRA PIN Registration assistance on WhatsApp.',
   },
   {
     q: 'How much do Mwash Cyber KRA services cost?',
@@ -87,10 +87,10 @@ export const SERVICES: KraService[] = [
       'Businesses and individuals requiring KRA registration assistance',
     ],
     requirements: [
-      'Valid identification details',
+      'Original National ID (or valid identification details)',
       'An active mobile phone number',
       'A working email address',
-      'Additional information requested during registration',
+      'If unsure whether you already have a KRA PIN, check using your National ID in the Mwash KRA PIN Checker first',
     ],
     steps: [
       'Contact Mwash Cyber through WhatsApp',
@@ -140,8 +140,8 @@ export const SERVICES: KraService[] = [
       'Anyone who needs assistance retrieving KRA PIN information',
     ],
     requirements: [
-      'Your identification details',
-      'KRA PIN details if available',
+      'Your National ID (or valid identification details)',
+      'Your KRA PIN (if you do not have or remember your PIN, check with your National ID in the Mwash KRA PIN Checker)',
       'An active phone number',
       'Email address where applicable',
     ],
@@ -193,9 +193,9 @@ export const SERVICES: KraService[] = [
       'People who need assistance updating their iTax contact details',
     ],
     requirements: [
-      'Your KRA PIN',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
       'A valid new email address',
-      'Identification information where required',
       'An active phone number',
     ],
     steps: [
@@ -250,10 +250,10 @@ export const SERVICES: KraService[] = [
       'People who want help keeping their KRA filing status up to date',
     ],
     requirements: [
-      'KRA PIN',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
       'iTax login details where required',
       'Relevant return period information',
-      'Confirmation that a nil return is applicable',
     ],
     steps: [
       'Contact us through WhatsApp',
@@ -303,10 +303,10 @@ export const SERVICES: KraService[] = [
       'People who want assistance completing their KRA return',
     ],
     requirements: [
-      'KRA PIN',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
       'P9 form or employment income information',
       'Relevant tax year',
-      'Other income information where applicable',
     ],
     steps: [
       'Send your P9 details or contact us',
@@ -355,10 +355,10 @@ export const SERVICES: KraService[] = [
       'People who want help navigating the KRA return process',
     ],
     requirements: [
-      'KRA PIN',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
       'P9 or income information',
       'Details of other income where applicable',
-      'Relevant tax year information',
     ],
     steps: [
       'Contact Mwash Cyber',
@@ -407,9 +407,9 @@ export const SERVICES: KraService[] = [
       'Business owners who need assistance with KRA returns',
     ],
     requirements: [
-      'KRA PIN',
-      'Business income information',
-      'Business expense information where applicable',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
+      'Business income and expense information where applicable',
       'Relevant tax period',
     ],
     steps: [
@@ -459,9 +459,9 @@ export const SERVICES: KraService[] = [
       'Companies seeking help with KRA compliance filings',
     ],
     requirements: [
-      'Company KRA PIN',
-      'Company tax information',
-      'Financial information required for the return',
+      'Director National ID details',
+      'Company KRA PIN (check director or taxpayer PIN using National ID in Mwash KRA PIN Checker if needed)',
+      'Company tax and financial information',
       'Relevant tax period',
     ],
     steps: [
@@ -512,10 +512,10 @@ export const SERVICES: KraService[] = [
       'Taxpayers who need assistance with the KRA TCC process',
     ],
     requirements: [
-      'KRA PIN',
-      'Access to relevant taxpayer information',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
       'Up-to-date tax filing information where applicable',
-      'Any additional information required by KRA',
+      'Access to relevant taxpayer information',
     ],
     steps: [
       'Contact Mwash Cyber',
@@ -564,9 +564,9 @@ export const SERVICES: KraService[] = [
       'Taxpayers who need help navigating the waiver application',
     ],
     requirements: [
-      'KRA PIN',
-      'Details of the relevant tax obligation',
-      'Information concerning the penalties or interest',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
+      'Details of the relevant tax obligation and penalties or interest',
       'Supporting information where required',
     ],
     steps: [
@@ -617,10 +617,10 @@ export const SERVICES: KraService[] = [
       'Businesses that need assistance with eTIMS onboarding',
     ],
     requirements: [
-      'KRA PIN',
-      'Business details',
-      'Contact information',
-      'Other information required during onboarding',
+      'Your National ID',
+      'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
+      'Business details and contact information',
+      'Other information required during eTIMS onboarding',
     ],
     steps: [
       'Contact Mwash Cyber',
@@ -740,13 +740,25 @@ export function buildJsonLdGraph(
     {
       '@type': 'WebApplication',
       '@id': `${checkerUrl}#checker`,
-      name: 'Mwash KRA Checker',
+      name: 'Mwash KRA PIN Checker',
+      alternateName: ['KRA PIN Checker by ID', 'KRA PIN Verification Tool Kenya'],
       url: checkerUrl,
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'All',
       inLanguage: 'en-KE',
+      keywords: 'check KRA PIN using ID, KRA PIN checker Kenya, verify KRA PIN with National ID',
       description:
-        'Online KRA PIN and taxpayer compliance verification tool by Mwash Cyber.',
+        'Verify and check your KRA PIN using your National ID or PIN online with the Mwash KRA PIN Checker before filing returns or applying for KRA services.',
+      featureList: [
+        'Check KRA PIN using National ID',
+        'Verify KRA PIN status and taxpayer details',
+        'Mobile-friendly instant lookup in Kenya',
+      ],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'KES',
+      },
       provider: {
         '@id': `${rootUrl}#business`,
       },

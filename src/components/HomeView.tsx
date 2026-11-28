@@ -322,12 +322,12 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
             <div className="max-w-2xl">
               <p className="text-xs font-semibold text-emerald-400">Online KRA PIN Verification</p>
               <h3 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                Verify Your KRA PIN in Mwash KRA Checker
+                Check &amp; Verify Your KRA PIN Using Your National ID
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                Verify your KRA PIN validity, confirm taxpayer registration details, and check
-                status in our KRA PIN Checker before filing returns or applying for a Tax
-                Compliance Certificate.
+                Don&apos;t have your KRA PIN or unsure of your registration status? Check your KRA
+                PIN with your National ID in our KRA PIN Checker to confirm taxpayer details before
+                filing returns or applying for a TCC.
               </p>
             </div>
             <a
@@ -336,7 +336,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               rel="noopener noreferrer"
               className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
             >
-              <span>Check KRA PIN</span>
+              <span>Check KRA PIN with ID</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
