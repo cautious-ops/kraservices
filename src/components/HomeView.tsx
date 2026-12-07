@@ -2,6 +2,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
+  CalendarClock,
   ChevronDown,
   Clock,
   MapPin,
@@ -13,6 +14,8 @@ import {
 import { useMemo, useState, type MouseEvent } from 'react';
 import {
   HOME_FAQS,
+  KENYA_COUNTIES_SERVED,
+  KRA_DEADLINES,
   SERVICE_CATEGORIES,
   SITE_CONFIG,
   getWhatsAppUrl,
@@ -102,8 +105,9 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               </h1>
 
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-                Get fast, reliable assistance with KRA PIN registration, PIN retrieval, iTax email
-                changes, nil returns, P9 returns, Tax Compliance Certificates, and eTIMS onboarding.
+                Get fast, same-day assistance with KRA PIN registration, PIN retrieval, iTax email
+                changes, nil returns, P9 returns, Tax Compliance Certificates, penalty waivers, and
+                eTIMS onboarding.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
@@ -119,10 +123,10 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
 
                 <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center">
                   <a
-                    href="#services"
+                    href="#request"
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-slate-500 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <span>View Services</span>
+                    <span>Submit Request</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
 
@@ -157,16 +161,16 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs font-medium text-slate-400">Catalog</p>
-                    <p className="mt-1 font-mono text-lg font-bold text-slate-200 tabular-nums">
-                      {services.length} Services
+                    <p className="text-xs font-medium text-slate-400">Turnaround</p>
+                    <p className="mt-1 font-mono text-lg font-bold text-emerald-400 tabular-nums">
+                      Same Day
                     </p>
                   </div>
                 </div>
 
                 <p className="mt-4 text-sm leading-relaxed text-slate-300">
                   Transparent, affordable cyber assistance for individuals, sole traders, and
-                  companies across Kenya.
+                  limited companies across all 47 counties in Kenya.
                 </p>
               </div>
 
@@ -184,7 +188,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-slate-400">
-                  Operated by {SITE_CONFIG.BUSINESS_NAME} · All 47 counties online
+                  Operated by {SITE_CONFIG.BUSINESS_NAME} · {services.length} KRA Services Available
                 </p>
               </div>
             </div>
@@ -201,8 +205,8 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                 KRA Services We Offer
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Tap any service to view exact fees, document requirements, step-by-step process, and
-                frequently asked questions.
+                Tap any service to view exact fees, turnaround time, National ID &amp; KRA PIN
+                requirements, step-by-step process, and FAQs.
               </p>
             </div>
 
@@ -283,7 +287,9 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-medium text-slate-500">{service.category}</span>
+                      <span className="text-xs font-medium text-slate-500">
+                        {service.category}
+                      </span>
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
                         <ServiceIcon icon={service.icon} className="h-5 w-5" />
                       </div>
@@ -303,9 +309,12 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                   </div>
 
                   <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                    <span className="font-mono text-base font-bold text-slate-950 tabular-nums">
-                      KES {service.price.toLocaleString('en-KE')}
-                    </span>
+                    <div>
+                      <span className="block font-mono text-base font-bold text-slate-950 tabular-nums">
+                        KES {service.price.toLocaleString('en-KE')}
+                      </span>
+                      <span className="text-xs text-slate-500">{service.turnaround}</span>
+                    </div>
 
                     <span className="inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white sm:text-sm">
                       <span>View Service</span>
@@ -343,16 +352,121 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
         </div>
       </section>
 
-      {/* Why Use Mwash Cyber */}
+      {/* Transparent KRA Service Fees & Turnaround Table (Snippet & Client Conversion Magnet) */}
+      <section className="border-y border-slate-200 bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-balance text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              KRA Service Fees &amp; Turnaround in Kenya
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              Clear pricing with zero hidden charges. Any statutory taxes or penalties payable to
+              KRA are settled separately via M-Pesa Paybill 222222.
+            </p>
+          </div>
+
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                  <th className="px-5 py-3.5">KRA Service</th>
+                  <th className="px-5 py-3.5">Category</th>
+                  <th className="px-5 py-3.5">Estimated Turnaround</th>
+                  <th className="px-5 py-3.5 text-right">Service Fee</th>
+                  <th className="px-5 py-3.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-white">
+                {services.map((s) => (
+                  <tr key={s.slug} className="transition-colors hover:bg-slate-50/80">
+                    <td className="px-5 py-3.5 font-semibold text-slate-900">
+                      <a
+                        href={`/${s.slug}`}
+                        onClick={(e) => handleServiceClick(e, s.slug)}
+                        className="hover:text-blue-700 hover:underline underline-offset-4"
+                      >
+                        {s.name}
+                      </a>
+                    </td>
+                    <td className="px-5 py-3.5 text-slate-600">{s.category}</td>
+                    <td className="px-5 py-3.5 text-slate-600">{s.turnaround}</td>
+                    <td className="px-5 py-3.5 text-right font-mono font-bold text-slate-950 tabular-nums">
+                      KES {s.price.toLocaleString('en-KE')}
+                    </td>
+                    <td className="px-5 py-3.5 text-right">
+                      <a
+                        href={`/${s.slug}`}
+                        onClick={(e) => handleServiceClick(e, s.slug)}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4"
+                      >
+                        <span>Details</span>
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* KRA Filing Deadlines & Penalties Guide */}
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-balance text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              KRA Filing Deadlines &amp; Penalties in Kenya
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              Avoid late-filing fines by knowing key KRA due dates. Already missed a deadline? We
+              can file pending returns and guide your waiver request.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {KRA_DEADLINES.map((item) => (
+              <article
+                key={item.obligation}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6"
+              >
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-blue-700">
+                    <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                    <span>{item.deadline}</span>
+                  </div>
+                  <h3 className="mt-2.5 text-lg font-bold text-slate-900">{item.obligation}</h3>
+                  <p className="mt-2 text-sm text-slate-600">
+                    <strong className="font-semibold text-slate-800">Late Penalty:</strong>{' '}
+                    {item.penalty}
+                  </p>
+                </div>
+
+                <div className="mt-5 border-t border-slate-100 pt-4">
+                  <a
+                    href={`/${item.relatedSlug}`}
+                    onClick={(e) => handleServiceClick(e, item.relatedSlug)}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-800 hover:underline underline-offset-4"
+                  >
+                    <span>{item.actionLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Use Mwash Cyber & Nationwide Kenya Coverage */}
       <section className="border-y border-slate-200 bg-white py-12 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="text-balance text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Why Use Mwash Cyber?
+              Why Kenyan Taxpayers Choose Mwash Cyber
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Convenient assistance for taxpayers and businesses looking for help with common KRA
-              processes.
+              Fast, accurate Ushuru Mashinani cyber assistance from Nairobi to every county in Kenya.
             </p>
           </div>
 
@@ -361,10 +475,9 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                 <MapPin className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-lg font-bold text-slate-900">01. Local Assistance</h3>
+              <h3 className="mt-5 text-lg font-bold text-slate-900">01. All 47 Counties Online</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Based in Nairobi and serving taxpayers across Kenya through online and assisted
-                services.
+                Based in Nairobi and serving taxpayers across {KENYA_COUNTIES_SERVED.slice(0, 6).join(', ')}, and all 47 Kenyan counties remotely.
               </p>
             </div>
 
@@ -372,9 +485,10 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                 <Smartphone className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-lg font-bold text-slate-900">02. WhatsApp Support</h3>
+              <h3 className="mt-5 text-lg font-bold text-slate-900">02. Instant WhatsApp Delivery</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Contact us directly through WhatsApp to ask about the service you need.
+                Receive your official KRA PIN certificate, filing acknowledgement receipt, or TCC PDF
+                directly on WhatsApp or email the same day.
               </p>
             </div>
 
@@ -382,12 +496,18 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-lg font-bold text-slate-900">03. Straightforward Process</h3>
+              <h3 className="mt-5 text-lg font-bold text-slate-900">03. Error-Free iTax Filing</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                We explain the information required and assist you through the applicable process.
+                We verify PIN status, P9 figures, and tax obligations before submission to prevent
+                costly iTax assessment errors.
               </p>
             </div>
           </div>
+
+          <p className="mt-8 text-xs leading-relaxed text-slate-500 sm:text-sm">
+            <strong className="font-semibold text-slate-700">Counties &amp; towns served:</strong>{' '}
+            {KENYA_COUNTIES_SERVED.join(' · ')} · Nationwide online support across Kenya.
+          </p>
         </div>
       </section>
 
@@ -399,7 +519,8 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               Frequently Asked Questions About KRA Services in Kenya
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
-              Quick answers on KRA PIN registration, nil returns, verification, and service fees.
+              Quick answers on KRA PIN registration, nil returns, deadlines, email recovery, and
+              fees.
             </p>
           </div>
 
@@ -437,7 +558,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
       </section>
 
       {/* Request Assistance Section */}
-      <section id="request" className="border-t border-slate-200 bg-white py-12 sm:py-20">
+      <section id="request" className="scroll-mt-20 border-t border-slate-200 bg-white py-12 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             <div className="lg:col-span-5">
@@ -445,8 +566,8 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                 Start Your KRA Request Online
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Prefer to organize your request before messaging? Pick the service you need and we
-                will prepare a direct WhatsApp message with a tracking reference.
+                Pick the KRA service you need, enter the required details (like your National ID or
+                new iTax email), and send a structured request directly to our WhatsApp desk.
               </p>
 
               <dl className="mt-6 space-y-3.5 border-t border-slate-200 pt-5 text-sm sm:mt-8 sm:pt-6">

@@ -13,12 +13,15 @@ export interface KraService {
   icon: string;
   name: string;
   price: number;
+  turnaround: string;
   title: string;
   meta: string;
   keywords: string[];
   h1: string;
   intro: string;
   description: string;
+  deadlineNote: string;
+  commonIssues: string[];
   who: string[];
   requirements: string[];
   steps: string[];
@@ -40,22 +43,99 @@ export const SITE_CONFIG = {
   CLOSE_MINUTE: 30,
 } as const;
 
+export const LEGACY_SLUG_ALIASES: Record<string, string> = {
+  'kra-pin': 'kra-pin-registration',
+  'pin-registration': 'kra-pin-registration',
+  'pin-retrieval': 'kra-pin-retrieval',
+  'lost-kra-pin': 'kra-pin-retrieval',
+  'email-change': 'kra-email-change',
+  'itax-email-change': 'kra-email-change',
+  'nil-returns': 'nil-returns-filing',
+  'kra-nil-returns': 'nil-returns-filing',
+  'p9-return': 'p9-returns',
+  'p9-filing': 'p9-returns',
+  'individual-returns': 'individual-kra-returns',
+  'business-returns': 'business-kra-returns',
+  'company-returns': 'company-annual-return',
+  'company-annual-returns': 'company-annual-return',
+  tcc: 'kra-tcc-application',
+  'kra-tcc': 'kra-tcc-application',
+  waiver: 'kra-waiver-application',
+  'kra-waiver': 'kra-waiver-application',
+  etims: 'etims-onboarding',
+  'etims-registration': 'etims-onboarding',
+};
+
+export const KRA_DEADLINES = [
+  {
+    obligation: 'Individual Income Tax & Nil Returns',
+    deadline: '30th June every year (for previous year)',
+    penalty: 'KES 2,000 or 5% of tax due (whichever is higher)',
+    relatedSlug: 'nil-returns-filing',
+    actionLabel: 'File Nil / Individual Return',
+  },
+  {
+    obligation: 'Employed Taxpayers (P9 Returns)',
+    deadline: '1st January – 30th June annually',
+    penalty: 'KES 2,000 late filing penalty + monthly interest on unpaid tax',
+    relatedSlug: 'p9-returns',
+    actionLabel: 'Get P9 Filing Help',
+  },
+  {
+    obligation: 'Company Annual Income Tax Return',
+    deadline: 'Within 6 months after company financial year-end',
+    penalty: 'KES 20,000 or 5% of tax due (whichever is higher)',
+    relatedSlug: 'company-annual-return',
+    actionLabel: 'Company Return Assistance',
+  },
+  {
+    obligation: 'Turnover Tax (TOT) & Monthly VAT',
+    deadline: '20th of the following month',
+    penalty: 'Late filing & payment penalties apply monthly',
+    relatedSlug: 'business-kra-returns',
+    actionLabel: 'Business Returns Help',
+  },
+] as const;
+
+export const KENYA_COUNTIES_SERVED = [
+  'Nairobi',
+  'Mombasa',
+  'Kisumu',
+  'Nakuru',
+  'Eldoret (Uasin Gishu)',
+  'Kiambu & Thika',
+  'Machakos',
+  'Nyeri',
+  'Meru',
+  'Kakamega',
+  'Kisii',
+  'Kilifi',
+] as const;
+
 export const HOME_FAQS: ServiceFaq[] = [
   {
     q: 'What KRA services does Mwash Cyber assist with in Kenya?',
-    a: 'Mwash Cyber assists individuals and businesses across Kenya with KRA PIN registration, KRA PIN retrieval, KRA iTax email changes, nil returns, P9 returns, individual and business income tax returns, company annual returns, Tax Compliance Certificates (TCC), penalty waiver requests, and eTIMS onboarding.',
+    a: 'Mwash Cyber is a KRA Ushuru Mashinani Service Partner assisting individuals and businesses across Kenya with KRA PIN registration, KRA PIN retrieval, KRA iTax email changes, nil returns, P9 returns, individual and business income tax returns, company annual returns, Tax Compliance Certificates (TCC), penalty waiver requests, and eTIMS onboarding.',
   },
   {
     q: 'How can I check my KRA PIN using my National ID if I do not have it?',
-    a: 'If you do not have or cannot remember your KRA PIN, you can verify and check your KRA PIN using your National ID in the Mwash KRA PIN Checker at https://krachecker.mwashcyber.co.ke/, or request our KRA PIN Retrieval or KRA PIN Registration assistance on WhatsApp.',
+    a: 'If you do not have or cannot remember your KRA PIN, you can check and verify your KRA PIN using your National ID in the Mwash KRA PIN Checker at https://krachecker.mwashcyber.co.ke/, or request our KRA PIN Retrieval or KRA PIN Registration assistance on WhatsApp.',
   },
   {
-    q: 'How much do Mwash Cyber KRA services cost?',
-    a: 'Service assistance fees start at KES 100 for KRA PIN registration, PIN retrieval, nil returns, individual returns, and TCC applications, KES 150 for iTax email changes and P9 returns, KES 200 for waivers and eTIMS onboarding, KES 300 for business returns, and KES 500 for company annual returns.',
+    q: 'What happens if I miss the 30th June KRA tax return deadline in Kenya?',
+    a: 'Filing individual or nil returns after the 30th June deadline attracts a statutory late-filing penalty of KES 2,000 for individuals (and KES 20,000 for companies). Mwash Cyber can help you file overdue returns quickly and guide you on submitting a KRA penalty waiver request where applicable.',
+  },
+  {
+    q: 'Can you change my KRA iTax email if I lost access to my old email address?',
+    a: 'Yes. Many taxpayers lose access to old Yahoo or Gmail accounts linked to iTax. We assist you with the KRA iTax email change process for KES 150 so you can receive OTP codes, reset your password, and file returns.',
+  },
+  {
+    q: 'How much do Mwash Cyber KRA services cost and how fast is turnaround?',
+    a: 'Most services are completed same day within 15 to 30 minutes (subject to iTax system availability). Service assistance fees are KES 100 for KRA PIN registration, PIN retrieval, nil returns, individual returns, and TCC applications; KES 150 for iTax email changes and P9 returns; KES 200 for waivers and eTIMS onboarding; KES 300 for business returns; and KES 500 for company annual returns.',
   },
   {
     q: 'Can I access Mwash Cyber KRA services outside Nairobi?',
-    a: 'Yes. Although Mwash Cyber is based in Nairobi, we serve taxpayers across all 47 counties in Kenya online via WhatsApp from Monday to Sunday, 8:00 AM to 9:30 PM EAT.',
+    a: 'Yes. Although Mwash Cyber is based in Nairobi, we serve taxpayers across all 47 counties in Kenya online via WhatsApp and our online request form from Monday to Sunday, 8:00 AM to 9:30 PM EAT.',
   },
 ];
 
@@ -66,50 +146,64 @@ export const SERVICES: KraService[] = [
     icon: 'id-card',
     name: 'KRA PIN Registration',
     price: 100,
-    title: 'KRA PIN Registration Kenya | Apply & Get Your KRA PIN | Mwash Cyber',
-    meta: 'Need a KRA PIN in Kenya? Mwash Cyber assists with fast KRA PIN registration on iTax and PIN certificate processing. Service fee KES 100.',
+    turnaround: '15–30 mins (same day)',
+    title: 'KRA PIN Registration Kenya | Apply & Get Your KRA PIN Online | Mwash Cyber',
+    meta: 'Need a KRA PIN in Kenya? Mwash Cyber helps Kenyan citizens, students, and businesses apply for a KRA PIN on iTax and get the PIN certificate same day for KES 100.',
     keywords: [
       'KRA PIN registration Kenya',
       'apply KRA PIN online',
+      'how to get KRA PIN in Kenya',
       'KRA iTax PIN registration',
       'KRA PIN certificate Kenya',
       'Mwash Cyber KRA PIN',
     ],
     h1: 'KRA PIN Registration Service in Kenya',
     intro:
-      'Need to register for a KRA PIN? Mwash Cyber assists individuals and businesses with the KRA PIN registration process and helps you obtain your KRA PIN certificate.',
+      'Need to register for a new KRA PIN? Mwash Cyber assists individuals, students, employees, and businesses with fast iTax KRA PIN registration and delivers your official KRA PIN certificate.',
     description:
-      'A KRA PIN is commonly required when accessing various government, employment, financial and business services in Kenya. If you need help registering for a KRA PIN, our team can guide you through the required process.',
+      'A Kenya Revenue Authority (KRA) Personal Identification Number (PIN) is mandatory in Kenya for employment, opening bank or M-Pesa business accounts, HELB applications, NTSA TIMS vehicle transfers, land transactions, and business registration. Our Ushuru Mashinani team guides you cleanly through iTax registration without errors or duplicate-ID rejections.',
+    deadlineNote:
+      'Once your KRA PIN is issued, remember to file annual income tax or nil returns before 30th June each year to avoid a KES 2,000 late-filing penalty.',
+    commonIssues: [
+      'Error showing your National ID already has an existing KRA PIN registered',
+      'Confusion choosing the correct resident individual vs business tax obligation',
+      'Missing confirmation email or failure to download the PDF PIN certificate',
+      'First-time registration for students, job seekers, and newly employed staff',
+    ],
     who: [
-      'People applying for a KRA PIN for the first time',
-      'Individuals who need a KRA PIN certificate',
-      'People who need assistance navigating iTax registration',
-      'Businesses and individuals requiring KRA registration assistance',
+      'Kenyan citizens applying for a KRA PIN for the first time using a National ID',
+      'University and college students registering for HELB or attachment',
+      'Job seekers needing a KRA PIN certificate for onboarding or bank account opening',
+      'Businesses and sole proprietors setting up KRA tax obligations',
     ],
     requirements: [
       'Original National ID (or valid identification details)',
       'An active mobile phone number',
-      'A working email address',
+      'A working email address you can currently access',
       'If unsure whether you already have a KRA PIN, check using your National ID in the Mwash KRA PIN Checker first',
     ],
     steps: [
-      'Contact Mwash Cyber through WhatsApp',
-      'Provide the information required for registration',
-      'We assist with the KRA PIN registration process',
-      'Receive confirmation and your KRA PIN details',
+      'Submit your details in our request form or message Mwash Cyber on WhatsApp',
+      'We verify whether your National ID already holds a KRA PIN',
+      'We complete the iTax KRA PIN registration application accurately',
+      'Receive your new KRA PIN number and downloadable PDF PIN certificate',
     ],
     faqs: [
       {
-        q: 'How much does KRA PIN registration cost?',
-        a: 'Mwash Cyber service assistance for KRA PIN registration is KES 100. Any government charges, penalties or other applicable fees are separate.',
+        q: 'How much does KRA PIN registration cost at Mwash Cyber?',
+        a: 'Mwash Cyber service assistance for KRA PIN registration is KES 100. KRA itself does not charge a registration fee, so you only pay our cyber assistance fee.',
       },
       {
-        q: 'Can you help me get my KRA PIN certificate?',
-        a: 'Yes. We can assist with the registration process and help you access your KRA PIN certificate where applicable.',
+        q: 'How long does it take to get my KRA PIN certificate?',
+        a: 'Most individual KRA PIN registrations are completed within 15 to 30 minutes during our operating hours (8:00 AM – 9:30 PM EAT), depending on iTax system availability.',
       },
       {
-        q: 'What do I need for KRA PIN registration?',
-        a: 'You will generally need identification details, a mobile number, an email address and other information required during the registration process.',
+        q: 'What if the system says my National ID already has a KRA PIN?',
+        a: 'You can check using your National ID in the Mwash KRA PIN Checker or ask us for KRA PIN Retrieval (KES 100) and KRA Email Change (KES 150) if you lost access to the email used earlier.',
+      },
+      {
+        q: 'What do I need for KRA PIN registration in Kenya?',
+        a: 'You need your National ID details, an active Kenyan mobile number, a working email address, and basic residential details (county, constituency, and town).',
       },
     ],
   },
@@ -119,50 +213,63 @@ export const SERVICES: KraService[] = [
     icon: 'file-check',
     name: 'KRA PIN Retrieval',
     price: 100,
-    title: 'KRA PIN Retrieval Kenya | Download KRA PIN Certificate | Mwash Cyber',
-    meta: 'Lost your KRA PIN certificate? Get KRA PIN retrieval assistance in Kenya from Mwash Cyber. Download or recover your KRA PIN certificate for KES 100.',
+    turnaround: '15–30 mins (same day)',
+    title: 'KRA PIN Retrieval Kenya | Recover & Download KRA PIN Certificate | Mwash Cyber',
+    meta: 'Lost your KRA PIN or certificate? Get fast KRA PIN retrieval in Kenya from Mwash Cyber. Check with your National ID and download your certificate for KES 100.',
     keywords: [
       'KRA PIN retrieval Kenya',
       'lost KRA PIN certificate',
-      'download KRA PIN certificate',
-      'recover KRA PIN using ID',
-      'KRA PIN checker',
+      'how to recover KRA PIN using ID number',
+      'download KRA PIN certificate online',
+      'KRA PIN checker by ID',
     ],
     h1: 'KRA PIN Retrieval & Certificate Download',
     intro:
-      'Lost your KRA PIN certificate or cannot find your KRA PIN details? Mwash Cyber can assist you with KRA PIN retrieval and certificate access.',
+      'Lost your KRA PIN certificate or cannot remember your KRA PIN number? Mwash Cyber helps you recover your PIN details and download a fresh KRA PIN certificate.',
     description:
-      'If you already have a KRA PIN but have misplaced your certificate, our KRA PIN retrieval service can help you navigate the process of recovering your details and obtaining the certificate.',
+      'If you registered for a KRA PIN years ago and misplaced the document—or forgot your PIN number when applying for a job, loan, or NTSA service—our retrieval assistance helps you verify your existing PIN using your National ID and regain access to your certificate.',
+    deadlineNote:
+      'Having an old or forgotten KRA PIN still carries an annual filing obligation. Once retrieved, check if any prior years are unfiled to prevent accumulating KES 2,000 annual penalties.',
+    commonIssues: [
+      'Forgotten KRA PIN number when you only have your National ID',
+      'Lost printed KRA PIN certificate needed urgently for employer onboarding',
+      'Old KRA PIN linked to an inaccessible email address or phone number',
+      'iTax account locked after multiple wrong password attempts',
+    ],
     who: [
-      'People who have lost their KRA PIN certificate',
-      'People who know their PIN but need a new certificate',
-      'People who cannot locate their previous KRA documents',
-      'Anyone who needs assistance retrieving KRA PIN information',
+      'Individuals who forgot their KRA PIN number',
+      'Taxpayers who know their PIN but need a clean PDF copy of the certificate',
+      'People whose old email is no longer accessible and need recovery guidance',
+      'Job applicants and bank customers needing urgent KRA PIN verification',
     ],
     requirements: [
       'Your National ID (or valid identification details)',
       'Your KRA PIN (if you do not have or remember your PIN, check with your National ID in the Mwash KRA PIN Checker)',
       'An active phone number',
-      'Email address where applicable',
+      'A working email address where applicable',
     ],
     steps: [
-      'Contact us through WhatsApp',
-      'Confirm the details required for verification',
-      'We assist with the KRA PIN retrieval process',
-      'Receive your available KRA PIN information or certificate',
+      'Submit your National ID details in the form or contact us on WhatsApp',
+      'Check or confirm your existing KRA PIN record',
+      'We assist with retrieving your KRA PIN certificate and iTax access',
+      'Receive your KRA PIN details and PDF certificate ready for printing or upload',
     ],
     faqs: [
       {
-        q: 'Can I retrieve my KRA PIN if I lost the certificate?',
-        a: 'Yes. If you already have a KRA PIN, we can assist you with the process of retrieving your PIN details or certificate.',
+        q: 'Can I retrieve my KRA PIN using only my National ID?',
+        a: 'Yes. You can check your KRA PIN status using your National ID in the Mwash KRA PIN Checker, and we can assist you in retrieving your KRA PIN certificate for KES 100.',
       },
       {
         q: 'How much is KRA PIN retrieval?',
-        a: 'Mwash Cyber charges KES 100 for KRA PIN retrieval assistance.',
+        a: 'Mwash Cyber charges KES 100 for KRA PIN retrieval assistance. If your iTax email also needs updating to download the certificate, we will advise upfront.',
       },
       {
-        q: 'Do I need to know my KRA PIN?',
-        a: 'Not necessarily. We can discuss the available retrieval options based on the identification information you have.',
+        q: 'What if I also forgot my iTax password and old email?',
+        a: 'We can combine retrieval with a KRA iTax Email Change (KES 150) so you can reset your password and receive your PIN certificate directly.',
+      },
+      {
+        q: 'How fast can I get my lost KRA PIN certificate?',
+        a: 'When your iTax email is active, retrieval takes about 15–30 minutes during working hours (8:00 AM – 9:30 PM EAT).',
       },
     ],
   },
@@ -172,54 +279,63 @@ export const SERVICES: KraService[] = [
     icon: 'mail-check',
     name: 'KRA Email Change',
     price: 150,
-    title: 'KRA Email Change Kenya | Change Email on iTax | Mwash Cyber',
-    meta: 'Need a KRA email change? Mwash Cyber assists taxpayers with changing the email linked to their KRA iTax account in Kenya. Service fee KES 150.',
+    turnaround: 'Same day (verification dependent)',
+    title: 'KRA Email Change Kenya | Update iTax Email Address Without Old Email | Mwash Cyber',
+    meta: 'Lost access to your old KRA iTax email? Mwash Cyber helps Kenyan taxpayers change their KRA PIN email address safely on iTax. Service fee KES 150.',
     keywords: [
       'KRA email change Kenya',
-      'change KRA iTax email',
+      'how to change KRA iTax email without old email',
       'update email on KRA PIN',
-      'reset KRA iTax email',
-      'Mwash Cyber KRA email',
+      'change KRA PIN email online',
+      'Mwash Cyber KRA email change',
     ],
     h1: 'KRA Email Change Service in Kenya',
     intro:
-      'Need to change the email address linked to your KRA iTax account? Mwash Cyber provides assistance with the KRA email change process.',
+      'Locked out of your iTax account because your KRA PIN is linked to an old, lost, or cyber-registered email? Mwash Cyber assists you with updating your KRA iTax email address.',
     description:
-      'If you no longer use the email address connected to your KRA account, changing your email can be important for receiving tax notifications and accessing your account. We assist taxpayers through the applicable KRA process.',
+      'Your iTax email address is where KRA sends password reset links, One-Time Passwords (OTPs), return acknowledgements, and TCC notifications. When a cyber café registered your PIN years ago using their email, or you lost access to an old Yahoo/Gmail address, we guide you through the official KRA email update procedure.',
+    deadlineNote:
+      'Do not wait until 30th June to fix an inaccessible iTax email—high portal traffic near deadlines slows verification. Update your email early so you can file returns on time.',
+    commonIssues: [
+      'PIN was registered years ago using someone else’s or a cyber café’s email',
+      'Lost password or deleted old Yahoo/Gmail account linked to iTax',
+      'Not receiving iTax password reset or OTP verification emails',
+      'Updating business or individual contact email for official KRA notices',
+    ],
     who: [
-      'People who no longer have access to their old KRA email',
-      'Taxpayers who want to update their email address',
-      'People experiencing problems receiving KRA emails',
-      'People who need assistance updating their iTax contact details',
+      'Taxpayers who no longer have access to their old KRA email address',
+      'People whose KRA PIN was created with a cyber café or relative’s email',
+      'Taxpayers unable to receive iTax OTP or password reset links',
+      'Individuals and businesses updating their official iTax contact email',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
-      'A valid new email address',
-      'An active phone number',
+      'A valid new email address you actively control',
+      'An active mobile phone number',
     ],
     steps: [
-      'Contact Mwash Cyber on WhatsApp',
-      'Provide your KRA PIN and new email address',
-      'We guide you through the applicable email update process',
-      'Confirm that the new email address has been updated where applicable',
+      'Enter your National ID, KRA PIN, and new email address in the form or on WhatsApp',
+      'Confirm whether you still have access to the old email or need verification',
+      'We guide and process the applicable KRA iTax email update steps',
+      'Confirm the new email is active so you can reset your iTax password and log in',
     ],
     faqs: [
       {
-        q: 'How do I change my KRA email address?',
-        a: 'The email linked to your KRA iTax account can be updated through the applicable KRA process. Mwash Cyber can assist you with the procedure.',
+        q: 'Can I change my KRA email if I lost access to the old email?',
+        a: 'Yes. KRA provides verification routes when the old email is inaccessible. Share your details with us and we will guide you through the applicable update procedure.',
       },
       {
         q: 'How much does KRA email change cost?',
         a: 'Mwash Cyber charges KES 150 for KRA email change assistance.',
       },
       {
-        q: 'Can you change my KRA email if I cannot access the old email?',
-        a: 'Depending on your account situation, there are applicable verification procedures. Contact us and we will guide you through the available process.',
+        q: 'How long does a KRA iTax email change take?',
+        a: 'Many email updates are completed the same day, though final activation can depend on KRA verification queues and iTax portal availability.',
       },
       {
-        q: 'How long does KRA email change take?',
-        a: 'Routine requests may be completed the same day, but the actual turnaround can depend on verification and KRA system availability.',
+        q: 'Will changing my email affect my KRA PIN number?',
+        a: 'No. Your KRA PIN remains permanently the same; only the contact email linked to your iTax profile changes.',
       },
     ],
   },
@@ -229,50 +345,63 @@ export const SERVICES: KraService[] = [
     icon: 'file-text',
     name: 'KRA Nil Returns Filing',
     price: 100,
-    title: 'KRA Nil Returns Filing Kenya | File Nil Returns Online | Mwash Cyber',
-    meta: 'Need to file KRA nil returns in Kenya? Mwash Cyber assists eligible taxpayers with fast nil return filing on iTax. Service fee KES 100.',
+    turnaround: '10–20 mins (same day)',
+    title: 'KRA Nil Returns Filing Kenya | File Nil Returns Online Fast | Mwash Cyber',
+    meta: 'File your KRA nil returns online in minutes with Mwash Cyber. Assistance for students, unemployed taxpayers, and dormant PINs in Kenya. Fee KES 100.',
     keywords: [
       'KRA nil returns filing Kenya',
       'file KRA nil returns online',
-      'how to file nil returns iTax',
-      'student KRA nil returns',
-      'Mwash Cyber nil returns',
+      'how to file KRA nil returns',
+      'student KRA nil returns Kenya',
+      'KRA nil return acknowledgement receipt',
     ],
-    h1: 'KRA Nil Returns Filing Service',
+    h1: 'KRA Nil Returns Filing Service in Kenya',
     intro:
-      'Need help filing your KRA nil returns? Mwash Cyber assists eligible taxpayers with filing nil returns through the applicable KRA process.',
+      'Have a KRA PIN with no taxable income for the year? Mwash Cyber helps eligible taxpayers file KRA nil returns accurately on iTax and delivers your official KRA acknowledgement receipt.',
     description:
-      'If you have a KRA tax obligation that requires a return but have no income or information to declare for the relevant period, you may need to file a nil return. We can assist with the filing process.',
+      'Every active KRA PIN holder with a Resident Individual Income Tax obligation is legally required to submit an annual return—even if they earned zero income during the year. Filing a nil return keeps your tax status compliant, protects you from automatic KES 2,000 late-filing penalties, and keeps you eligible for a Tax Compliance Certificate (TCC).',
+    deadlineNote:
+      'KRA annual nil returns for the previous calendar year are due on or before 30th June. Late filing triggers an automatic KES 2,000 penalty per missed year for individuals.',
+    commonIssues: [
+      'Missed previous tax years showing pending returns on iTax',
+      'Students or unemployed youth unsure whether they qualify for a nil return',
+      'Need the KRA Nil Return Acknowledgement Receipt urgently for a job or loan',
+      'Forgotten iTax password blocking self-filing before the 30th June deadline',
+    ],
     who: [
-      'Eligible taxpayers with no income to declare',
-      'Students and unemployed taxpayers with applicable obligations',
-      'Taxpayers who need assistance filing nil returns',
-      'People who want help keeping their KRA filing status up to date',
+      'University/college students and unemployed Kenyans holding a KRA PIN',
+      'Eligible individuals with zero income to declare for the relevant tax year',
+      'Taxpayers clearing pending prior-year nil returns to stay compliant',
+      'Anyone needing a quick KRA Nil Return Acknowledgement Receipt PDF',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
       'iTax login details where required',
-      'Relevant return period information',
+      'Relevant return year or period (e.g. 2025 or prior missed years)',
     ],
     steps: [
-      'Contact us through WhatsApp',
-      'Confirm your KRA PIN and return details',
-      'We assist with the applicable nil return',
-      'Receive confirmation of the filing',
+      'Submit your National ID, KRA PIN, and return year in our form or on WhatsApp',
+      'Confirm that a nil return applies to your tax obligation for that period',
+      'We prepare and submit the nil return on KRA iTax',
+      'Receive your official KRA Return Acknowledgement Receipt PDF',
     ],
     faqs: [
       {
         q: 'How much does KRA nil return filing cost?',
-        a: 'Mwash Cyber charges KES 100 for nil return filing assistance.',
+        a: 'Mwash Cyber charges KES 100 per nil return filing assistance.',
       },
       {
-        q: 'Who should file KRA nil returns?',
-        a: 'A nil return may apply to taxpayers with a relevant tax obligation but no income or tax information to declare for the period. Your specific tax obligation should be considered before filing.',
+        q: 'Who is eligible to file a KRA nil return?',
+        a: 'Taxpayers who hold an active KRA PIN obligation (such as Resident Individual Income Tax) and had zero income or transactions to declare during that tax period.',
       },
       {
-        q: 'Can I file nil returns online?',
-        a: 'Yes. KRA returns are filed through the applicable online tax systems. Mwash Cyber can assist you with the process.',
+        q: 'Can an employed person with a P9 file a nil return?',
+        a: 'No. If you earned employment income or received a P9 form, you must file an employment income return using your P9 figures—not a nil return. Use our P9 Return Assistance (KES 150).',
+      },
+      {
+        q: 'What is the penalty if I do not file KRA nil returns by June 30?',
+        a: 'Missing the 30th June deadline attracts a KES 2,000 penalty for individuals (and KES 20,000 for companies) for each unfiled year.',
       },
     ],
   },
@@ -282,50 +411,63 @@ export const SERVICES: KraService[] = [
     icon: 'banknote',
     name: 'P9 Return Assistance',
     price: 150,
-    title: 'P9 Returns Kenya | KRA P9 Return Filing Assistance | Mwash Cyber',
-    meta: 'Need help with P9 returns in Kenya? Mwash Cyber assists employees with KRA individual income tax return filing using P9 information for KES 150.',
+    turnaround: '20–40 mins (same day)',
+    title: 'KRA P9 Returns Kenya | File Income Tax Using P9 Form Online | Mwash Cyber',
+    meta: 'Have your P9 form? Mwash Cyber assists employed Kenyans with accurate KRA P9 income tax return filing on iTax and delivers your filing receipt for KES 150.',
     keywords: [
       'P9 returns Kenya',
-      'file KRA returns with P9',
-      'P9 form KRA iTax filing',
-      'employee tax returns Kenya',
-      'Mwash Cyber P9 filing',
+      'how to file KRA returns using P9 form',
+      'KRA P9 form filing online',
+      'employee PAYE tax return Kenya',
+      'Mwash Cyber P9 return',
     ],
     h1: 'P9 Return & KRA Filing Assistance',
     intro:
-      'Have your P9 but need help filing your KRA individual income tax return? Mwash Cyber can assist you with the filing process.',
+      'Have your employer P9 form ready and want your annual KRA tax return filed accurately without calculation mistakes? Mwash Cyber completes your iTax P9 return for KES 150.',
     description:
-      'Employees commonly use information from their P9 form when completing their annual individual income tax return. We help you navigate the filing process and enter the relevant information correctly.',
+      'Employed Kenyans must file an annual Resident Individual Income Tax return using figures from their P9A tax deduction card—including gross pay, PAYE deducted, NSSF, SHIF/NHIF, housing levy, and personal relief. Entering figures in the wrong iTax sheet can create false tax balances; our team verifies your P9 entries carefully before submission.',
+    deadlineNote:
+      'Employment P9 returns must be filed between 1st January and 30th June every year. Late submission results in a KES 2,000 fine even if your employer already deducted PAYE every month.',
+    commonIssues: [
+      'Employer figures pre-populated on iTax needing verification against your P9 PDF',
+      'Working for two employers in the same year and combining two P9 forms',
+      'Applying mortgage interest, life insurance, or SHIF/NHIF relief accurately',
+      'Avoiding accidental tax-due errors caused by entering wrong PAYE fields',
+    ],
     who: [
-      'Employed taxpayers with a P9 form',
-      'Employees filing their annual individual tax return',
-      'Taxpayers who need help understanding P9 information',
-      'People who want assistance completing their KRA return',
+      'Salaried employees in Kenya with one or more P9 forms',
+      'Civil servants, teachers (TSC), and corporate staff filing annual returns',
+      'Employees who changed jobs mid-year and hold multiple P9 forms',
+      'Employed taxpayers needing a clean filing receipt for TCC or loan applications',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
-      'P9 form or employment income information',
-      'Relevant tax year',
+      'Your P9 form (or employer PAYE/income details)',
+      'Relevant tax year (plus insurance/mortgage relief certificates if claiming)',
     ],
     steps: [
-      'Send your P9 details or contact us',
-      'Confirm the tax year and taxpayer details',
-      'We assist with the return filing process',
-      'Receive filing confirmation',
+      'Submit your details in the form or send your P9 photo/PDF on WhatsApp',
+      'We verify your tax year, PAYE deductions, and applicable reliefs',
+      'We complete and submit the Resident Individual return on KRA iTax',
+      'Receive your official KRA Return Acknowledgement Receipt',
     ],
     faqs: [
       {
-        q: 'What is a P9 used for?',
-        a: 'A P9 contains employment income and tax information that is commonly used when completing an employee’s annual individual income tax return.',
+        q: 'Do I still need to file KRA returns if my employer deducts PAYE every month?',
+        a: 'Yes. Even when PAYE is deducted at source, Kenyan law requires every employee with a KRA PIN to file an annual return using their P9 before 30th June.',
       },
       {
-        q: 'How much is P9 return assistance?',
+        q: 'How much does P9 return filing assistance cost?',
         a: 'Mwash Cyber charges KES 150 for P9 return filing assistance.',
       },
       {
-        q: 'Do I need my P9 form?',
-        a: 'Having your P9 makes the filing process easier because it contains important employment income and tax information.',
+        q: 'What if I worked for two employers in one year?',
+        a: 'Both P9 forms must be combined in the same annual iTax return. Send both P9 forms on WhatsApp and we will consolidate them accurately.',
+      },
+      {
+        q: 'What if my employer has not given me a P9 form?',
+        a: 'You can request your P9 from your HR/payroll office or check if employer PAYE totals are auto-populated inside your iTax portal, which we can verify together.',
       },
     ],
   },
@@ -335,49 +477,58 @@ export const SERVICES: KraService[] = [
     icon: 'user-check',
     name: 'Individual KRA Returns',
     price: 100,
-    title: 'Individual KRA Returns Kenya | File Income Tax Returns | Mwash Cyber',
-    meta: 'Need help filing individual KRA returns in Kenya? Mwash Cyber assists taxpayers with annual individual income tax return filing from KES 100.',
+    turnaround: '20–40 mins (same day)',
+    title: 'Individual KRA Returns Kenya | File Personal Income Tax Online | Mwash Cyber',
+    meta: 'File your individual KRA income tax return in Kenya with Mwash Cyber. Assistance for employed, freelance, and self-employed individuals from KES 100.',
     keywords: [
       'individual KRA returns Kenya',
-      'file income tax return Kenya',
-      'KRA annual tax return',
-      'iTax individual return',
+      'file personal income tax return Kenya',
+      'KRA iTax individual return',
+      'freelancer KRA tax return Kenya',
     ],
     h1: 'Individual KRA Income Tax Returns',
     intro:
-      'Mwash Cyber assists individuals in Kenya with their annual KRA income tax return filing, including taxpayers with employment or other applicable income.',
+      'Mwash Cyber helps individuals across Kenya prepare and submit accurate annual KRA income tax returns on iTax—whether you earned employment, side-hustle, rental, or zero income.',
     description:
-      'Individual income tax returns require accurate information for the relevant tax year. We assist taxpayers who need help preparing and submitting their individual KRA returns.',
+      'Individual KRA returns cover Resident Individual Income Tax (IT1) declarations for the calendar year. Depending on your income sources, you may declare employment income, consultancy/freelance earnings, or submit a nil declaration. We ensure your return matches your actual obligation cleanly.',
+    deadlineNote:
+      'Individual income tax returns are due by 30th June each year. Any tax payable (balance of tax) must also be settled on or before 30th April / 30th June as applicable to avoid interest.',
+    commonIssues: [
+      'Unsure whether to file a nil return or declare side-hustle / freelance income',
+      'Withholding tax certificates (WHT) from clients needing proper declaration',
+      'Clearing multiple unfiled past years to unblock a Tax Compliance Certificate',
+      'IT1 Excel macro errors when uploading returns manually on iTax',
+    ],
     who: [
-      'Employed individuals',
-      'Individuals with additional income',
-      'Taxpayers who need annual return filing assistance',
-      'People who want help navigating the KRA return process',
+      'Salaried individuals and contract workers',
+      'Freelancers, consultants, and digital creators in Kenya',
+      'Individuals combining employment income with side-business income',
+      'Taxpayers clearing overdue annual individual returns',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
-      'P9 or income information',
-      'Details of other income where applicable',
+      'P9 or income and withholding certificate details',
+      'Details of other income or expenses where applicable',
     ],
     steps: [
-      'Contact Mwash Cyber',
-      'Provide your tax and income information',
-      'We assist with preparing the applicable return',
-      'Submit and confirm the filing',
+      'Submit your details in our form or chat on WhatsApp',
+      'Share your income summary or P9/withholding certificates',
+      'We prepare and validate the Individual Income Tax (IT1) return',
+      'Receive your KRA filing confirmation and acknowledgement receipt',
     ],
     faqs: [
       {
-        q: 'Who needs individual KRA returns?',
-        a: 'Tax obligations depend on the taxpayer and registration details. If you have an individual income tax obligation, you may need to submit an annual return.',
+        q: 'How much is individual KRA return filing at Mwash Cyber?',
+        a: 'Individual KRA return filing assistance starts at KES 100 (KES 150 where full P9 computation is included).',
       },
       {
-        q: 'How much is individual KRA return filing?',
-        a: 'Mwash Cyber charges KES 100 for individual KRA return filing assistance.',
+        q: 'Can freelancers or online workers file individual KRA returns?',
+        a: 'Yes. Freelancers and consultants can declare income and expenses under their individual KRA PIN.',
       },
       {
-        q: 'Can you file an individual return using my P9?',
-        a: 'Yes. P9 information can be used when completing an employee’s individual income tax return.',
+        q: 'What if I missed filing returns for previous years?',
+        a: 'We can help file pending prior-year returns one by one and advise on applying for a penalty waiver where applicable.',
       },
     ],
   },
@@ -387,49 +538,58 @@ export const SERVICES: KraService[] = [
     icon: 'store',
     name: 'Business KRA Returns',
     price: 300,
-    title: 'Business KRA Returns Kenya | Business Tax Return Filing | Mwash Cyber',
-    meta: 'Need help with business KRA returns in Kenya? Mwash Cyber assists sole traders and business owners with KRA tax return filing for KES 300.',
+    turnaround: 'Same day (1–3 hours)',
+    title: 'Business KRA Returns Kenya | Turnover Tax, Sole Trader & VAT Filing | Mwash Cyber',
+    meta: 'Need help filing business KRA returns in Kenya? Mwash Cyber assists sole proprietors, shops, and SMEs with Turnover Tax, IT1, and business tax filing for KES 300.',
     keywords: [
       'business KRA returns Kenya',
-      'sole proprietor KRA returns',
-      'turnover tax filing Kenya',
-      'self-employed KRA tax return',
+      'sole proprietor KRA tax return',
+      'Turnover Tax TOT filing Kenya',
+      'small business KRA returns',
     ],
     h1: 'Business KRA Tax Return Filing',
     intro:
-      'Mwash Cyber assists business owners and self-employed taxpayers with the preparation and filing of applicable KRA business tax returns.',
+      'Mwash Cyber assists sole proprietors, shop owners, contractors, and self-employed Kenyans with preparing and submitting accurate business KRA returns, including Turnover Tax (TOT) and annual business IT1 filings.',
     description:
-      'Business tax filing can involve more information than a simple nil return. We help business owners understand the information needed and navigate the applicable KRA filing process.',
+      'Running a business in Kenya comes with recurring KRA obligations—whether monthly Turnover Tax (1.5% on gross sales for eligible SMEs), VAT, or annual profit-and-loss declarations under your personal PIN. We organize your sales and allowable business expenses and guide your filing smoothly.',
+    deadlineNote:
+      'Monthly Turnover Tax (TOT) and VAT returns are due on or before the 20th of the following month. Annual business income tax returns are due by 30th June.',
+    commonIssues: [
+      'Missed monthly Turnover Tax (TOT) or VAT nil/active filings',
+      'Organizing business revenue and allowable expenses for annual IT1 submission',
+      'Aligning business KRA returns with eTIMS invoices and bank/M-Pesa records',
+      'Fixing compliance gaps required to win tenders or renew business permits',
+    ],
     who: [
-      'Sole traders',
-      'Self-employed taxpayers',
-      'Small business owners',
-      'Business owners who need assistance with KRA returns',
+      'Sole traders and registered Business Name (BN) owners',
+      'Retail shops, wholesalers, contractors, and service providers',
+      'Self-employed professionals and SMEs filing Turnover Tax or annual accounts',
+      'Business owners preparing compliance records for tenders or bank loans',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
-      'Business income and expense information where applicable',
-      'Relevant tax period',
+      'Business income, sales, and expense totals where applicable',
+      'Relevant tax period (monthly or annual year)',
     ],
     steps: [
-      'Contact us through WhatsApp',
-      'Provide the required business information',
-      'We assist with preparing the applicable return',
-      'Complete the filing and provide confirmation',
+      'Share your business name, KRA PIN, and period via our form or WhatsApp',
+      'Confirm your active KRA tax obligations (IT1, TOT, or VAT)',
+      'We prepare the return and generate any applicable e-slip or nil receipt',
+      'Receive official KRA filing confirmation and compliance summary',
     ],
     faqs: [
       {
-        q: 'Can you help with business KRA returns?',
-        a: 'Yes. Mwash Cyber assists business owners with applicable KRA return filing.',
-      },
-      {
         q: 'How much does business KRA return filing cost?',
-        a: 'Mwash Cyber charges KES 300 for business KRA return filing assistance.',
+        a: 'Mwash Cyber charges KES 300 for business KRA return filing assistance. Any statutory tax payable to KRA is paid directly by the taxpayer via M-Pesa Paybill 222222 / bank e-slip.',
       },
       {
-        q: 'What information is needed for a business return?',
-        a: 'The information depends on the taxpayer and tax obligation, but business income and relevant financial information may be required.',
+        q: 'Do sole proprietors use a separate company PIN?',
+        a: 'No. In Kenya, a sole proprietorship uses the owner’s individual KRA PIN, whereas a Limited Company (Ltd) has its own separate Company KRA PIN.',
+      },
+      {
+        q: 'When is Turnover Tax (TOT) due in Kenya?',
+        a: 'Turnover Tax is filed and paid monthly on or before the 20th day of the following month.',
       },
     ],
   },
@@ -439,36 +599,45 @@ export const SERVICES: KraService[] = [
     icon: 'building-2',
     name: 'Company Annual Tax Return',
     price: 500,
-    title: 'Company Annual Tax Return Kenya | KRA Company Filing | Mwash Cyber',
-    meta: 'Need assistance with company annual tax returns in Kenya? Mwash Cyber provides KRA company tax filing assistance. Service fee KES 500.',
+    turnaround: 'Same day (2–4 hours)',
+    title: 'Company Annual Tax Return Kenya | Corporate KRA IT2C Filing | Mwash Cyber',
+    meta: 'Need assistance with company annual KRA tax returns (IT2C) in Kenya? Mwash Cyber helps Limited Companies file nil or active corporate returns for KES 500.',
     keywords: [
       'company annual tax return Kenya',
-      'KRA corporate tax filing',
-      'limited company KRA returns',
+      'KRA IT2C corporate tax return',
+      'limited company KRA nil return',
       'company iTax filing Kenya',
     ],
     h1: 'Company Annual Tax Return Assistance',
     intro:
-      'Mwash Cyber provides assistance to companies that need help with their applicable annual tax return and compliance filing requirements.',
+      'Mwash Cyber helps registered Limited Companies (Ltd), NGOs, and organizations in Kenya prepare and file their applicable KRA Company Income Tax (IT2C) annual returns.',
     description:
-      'Company tax returns can require more detailed financial and taxpayer information. Our service is designed to help businesses navigate the applicable KRA filing process.',
+      'Every registered company with a KRA PIN—even a dormant or newly incorporated company that has not yet started trading—must file an annual Corporate Income Tax return (IT2C) on iTax. Missing a single year triggers a heavy KES 20,000 late-filing penalty and blocks your company Tax Compliance Certificate.',
+    deadlineNote:
+      'Company annual tax returns are due within 6 months after the company’s financial year-end (for example, 30th June for companies with a 31st December year-end). Late penalty is KES 20,000 per missed year.',
+    commonIssues: [
+      'Newly registered Limited Companies unaware they must file IT2C nil returns',
+      'Dormant companies blocked from getting a TCC due to unfiled past returns',
+      'Companies needing to check director or corporate PIN status first',
+      'Navigating iTax IT2C balance sheet & profit/loss schedules cleanly',
+    ],
     who: [
-      'Registered companies',
-      'Company directors and administrators',
-      'Businesses requiring annual tax filing assistance',
-      'Companies seeking help with KRA compliance filings',
+      'Private Limited Companies (Ltd) in Kenya (active or dormant)',
+      'Company directors, secretaries, and administrators',
+      'Startups and tender-ready companies maintaining KRA compliance',
+      'Organizations seeking assistance with annual IT2C filings',
     ],
     requirements: [
       'Director National ID details',
       'Company KRA PIN (check director or taxpayer PIN using National ID in Mwash KRA PIN Checker if needed)',
-      'Company tax and financial information',
-      'Relevant tax period',
+      'Company financial statements or confirmation of dormant/nil status',
+      'Relevant accounting / tax year period',
     ],
     steps: [
-      'Contact Mwash Cyber',
-      'Confirm company and tax details',
-      'Provide the information required for the filing',
-      'Complete the applicable filing and receive confirmation',
+      'Submit company name, Company PIN, and tax year via our form or WhatsApp',
+      'Confirm whether the company traded or requires a dormant/nil IT2C filing',
+      'We prepare and upload the applicable Company Income Tax return on iTax',
+      'Receive your official KRA IT2C filing acknowledgement receipt',
     ],
     faqs: [
       {
@@ -476,12 +645,12 @@ export const SERVICES: KraService[] = [
         a: 'Mwash Cyber charges KES 500 for company annual tax return assistance.',
       },
       {
-        q: 'Can you help a company with KRA filing?',
-        a: 'Yes. We assist companies with the applicable KRA tax filing process.',
+        q: 'Does a dormant or newly registered company have to file KRA returns?',
+        a: 'Yes. Once a company receives a KRA PIN, it must file an annual IT2C return (nil if it had zero transactions) every year to avoid the KES 20,000 penalty.',
       },
       {
-        q: 'What documents are needed?',
-        a: 'Requirements depend on the company’s tax obligation and filing period. Contact us for the specific information needed for your return.',
+        q: 'What is the penalty for late company KRA returns in Kenya?',
+        a: 'Late filing of a company income tax return attracts a KES 20,000 statutory penalty or 5% of the tax due, whichever is higher.',
       },
     ],
   },
@@ -491,50 +660,63 @@ export const SERVICES: KraService[] = [
     icon: 'award',
     name: 'KRA Tax Compliance Certificate',
     price: 100,
-    title: 'KRA TCC Application Kenya | Tax Compliance Certificate | Mwash Cyber',
-    meta: 'Need a KRA Tax Compliance Certificate? Mwash Cyber assists taxpayers with TCC application and compliance checks in Kenya for KES 100.',
+    turnaround: '15–30 minutes (auto) / KRA review',
+    title: 'KRA TCC Application Kenya | Apply & Download Tax Compliance Certificate | Mwash Cyber',
+    meta: 'Need a KRA Tax Compliance Certificate (TCC) for a job, tender, or bank? Mwash Cyber helps check compliance gaps and apply for your KRA TCC for KES 100.',
     keywords: [
       'KRA TCC application Kenya',
-      'Tax Compliance Certificate Kenya',
+      'how to get Tax Compliance Certificate KRA',
       'apply KRA TCC online',
-      'check KRA TCC status',
-      'KRA compliance certificate',
+      'download KRA TCC certificate',
+      'KRA TCC checker',
     ],
     h1: 'KRA Tax Compliance Certificate (TCC) Application',
     intro:
-      'Need your KRA Tax Compliance Certificate? Mwash Cyber assists taxpayers with the TCC application process and helps identify issues that may affect compliance.',
+      'Need a KRA Tax Compliance Certificate (TCC) urgently for employment, government tenders, PSV licensing, or bank financing? Mwash Cyber checks your compliance status and processes your TCC application.',
     description:
-      'A Tax Compliance Certificate can be required for various official, employment, procurement and business-related purposes. We assist you with the applicable application process.',
+      'A KRA Tax Compliance Certificate confirms that a taxpayer has filed all required tax returns and cleared any outstanding tax obligations up to date. Before submitting a TCC request, our team checks for hidden pending returns or ledger balances that often cause instant rejections on iTax.',
+    deadlineNote:
+      'A KRA TCC is typically valid for 12 months from the date of issue. Ensure all annual and monthly returns are up to date before applying so your TCC is not rejected.',
+    commonIssues: [
+      'TCC application rejected due to an unfiled previous-year nil or P9 return',
+      'Unpaid penalties or small ledger balances blocking automatic TCC approval',
+      'Needing a TCC urgently for a job interview, TSC/government hiring, or tender',
+      'Downloading and printing an already-approved TCC PDF from iTax',
+    ],
     who: [
-      'Individuals applying for a Tax Compliance Certificate',
-      'Business owners',
-      'People requiring a TCC for official purposes',
-      'Taxpayers who need assistance with the KRA TCC process',
+      'Job applicants and public-sector candidates requiring a valid TCC',
+      'Contractors and suppliers bidding for government or corporate tenders',
+      'Business owners, PSV operators, and real-estate professionals',
+      'Taxpayers renewing an expired Tax Compliance Certificate',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
-      'Up-to-date tax filing information where applicable',
-      'Access to relevant taxpayer information',
+      'Up-to-date tax filing history (all prior returns filed)',
+      'Purpose of application (employment, tender, or general compliance)',
     ],
     steps: [
-      'Contact Mwash Cyber',
-      'Check the relevant taxpayer details',
-      'We assist with the TCC application process',
-      'Receive the available application outcome',
+      'Submit your National ID, KRA PIN, and TCC purpose via our form or WhatsApp',
+      'We inspect your iTax compliance ledger for any pending returns or blocks',
+      'We submit the TCC application on iTax and track its status',
+      'Receive your downloadable KRA Tax Compliance Certificate PDF once approved',
     ],
     faqs: [
       {
-        q: 'What is a KRA TCC?',
-        a: 'A Tax Compliance Certificate is a document issued by KRA to taxpayers who meet the applicable compliance requirements.',
+        q: 'How much does KRA TCC application assistance cost?',
+        a: 'Mwash Cyber charges KES 100 for KRA TCC application assistance.',
       },
       {
-        q: 'How much is KRA TCC application assistance?',
-        a: 'Mwash Cyber charges KES 100 for TCC application assistance.',
+        q: 'How long does it take to get a KRA Tax Compliance Certificate?',
+        a: 'If all returns are filed and your ledger has zero arrears, individual TCC approvals are often generated automatically within minutes; some applications undergo KRA officer review.',
+      },
+      {
+        q: 'Why was my KRA TCC application rejected?',
+        a: 'The most common reasons are unfiled past returns (including nil returns), unpaid tax/penalty balances, or non-compliant linked obligations. We help identify and clear these blocks.',
       },
       {
         q: 'Is TCC approval guaranteed?',
-        a: 'No. Issuance depends on meeting the applicable KRA compliance requirements. We assist with the application process but cannot guarantee issuance.',
+        a: 'No. KRA issues a TCC only when all statutory filing and payment conditions are met. We assist with the check and submission process.',
       },
     ],
   },
@@ -544,49 +726,58 @@ export const SERVICES: KraService[] = [
     icon: 'scale',
     name: 'KRA Waiver Application',
     price: 200,
-    title: 'KRA Waiver Application Kenya | Tax Penalty Waiver Assistance | Mwash Cyber',
-    meta: 'Need help with a KRA waiver application? Mwash Cyber assists taxpayers with KRA tax penalty and interest waiver requests in Kenya for KES 200.',
+    turnaround: '30–60 minutes submission',
+    title: 'KRA Waiver Application Kenya | Tax Penalty & Interest Waiver Help | Mwash Cyber',
+    meta: 'Facing KRA late filing penalties or interest? Mwash Cyber assists Kenyan taxpayers with formal KRA penalty waiver applications on iTax. Fee KES 200.',
     keywords: [
       'KRA waiver application Kenya',
-      'KRA penalty waiver request',
-      'remove KRA penalties iTax',
-      'KRA interest waiver',
+      'how to apply for KRA penalty waiver',
+      'remove KRA 2000 penalty',
+      'KRA interest and penalty waiver iTax',
     ],
     h1: 'KRA Waiver Application Assistance',
     intro:
-      'If you have KRA penalties or interest and need to apply for a waiver, Mwash Cyber can assist you with the applicable waiver application process.',
+      'Accumulated KES 2,000 or KES 20,000 KRA late-filing penalties or interest on your iTax ledger? Mwash Cyber helps you prepare and submit a formal KRA penalty and interest waiver application.',
     description:
-      'Tax penalty and interest waiver requests are subject to KRA requirements and approval. Our role is to assist you with preparing and navigating the applicable application process.',
+      'KRA penalties can build up quickly if you missed filing nil returns or annual returns while out of work, studying, or unaware of an obligation. Under Kenyan tax procedures, taxpayers who have brought their returns up to date and cleared any principal tax can apply on iTax for a waiver/remission of penalties and interest.',
+    deadlineNote:
+      'Before KRA can consider any penalty waiver request, all pending tax returns for every missed period must first be filed on iTax and any principal tax paid.',
+    commonIssues: [
+      'Students or job seekers surprised by KES 2,000+ penalties on missed nil returns',
+      'Penalties blocking approval of a Tax Compliance Certificate (TCC)',
+      'Writing a clear, compliant waiver justification statement on iTax',
+      'Checking ledger status after filing overdue returns',
+    ],
     who: [
-      'Taxpayers with applicable KRA penalties',
-      'Individuals seeking assistance with waiver requests',
-      'Business owners dealing with tax compliance issues',
-      'Taxpayers who need help navigating the waiver application',
+      'Individuals with KES 2,000+ late-filing penalties on missed nil/annual returns',
+      'Companies facing KES 20,000 corporate late-filing penalties',
+      'Taxpayers clearing legacy iTax arrears to unlock a TCC',
+      'Business owners needing structured assistance with iTax waiver submissions',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
-      'Details of the relevant tax obligation and penalties or interest',
-      'Supporting information where required',
+      'Details of the affected tax obligation (Individual, Company, VAT, PAYE, TOT)',
+      'Confirmation that all pending returns have been filed (we can help file them first)',
     ],
     steps: [
-      'Contact us and explain your situation',
-      'Provide the relevant taxpayer information',
-      'We assist with the applicable waiver application',
-      'Track the application and available outcome',
+      'Share your KRA PIN and affected obligation via our form or WhatsApp',
+      'We inspect your iTax ledger to confirm all pending returns are filed',
+      'We prepare and submit your KRA penalty/interest waiver application on iTax',
+      'Receive your waiver application acknowledgement receipt and tracking guidance',
     ],
     faqs: [
       {
-        q: 'What is a KRA waiver?',
-        a: 'A KRA waiver application is a request for relief from applicable tax penalties or interest, subject to KRA rules and approval.',
+        q: 'How do I remove a KES 2,000 KRA penalty in Kenya?',
+        a: 'First file all pending overdue returns on iTax, then submit a formal penalty waiver application explaining your circumstances (such as unemployment, student status, or system issues).',
       },
       {
-        q: 'How much is KRA waiver application assistance?',
-        a: 'Mwash Cyber charges KES 200 for waiver application assistance.',
+        q: 'How much does KRA waiver application assistance cost?',
+        a: 'Mwash Cyber charges KES 200 for preparing and submitting the waiver application.',
       },
       {
-        q: 'Is a KRA waiver guaranteed?',
-        a: 'No. Approval depends on the circumstances and the applicable KRA requirements. Mwash Cyber cannot guarantee approval.',
+        q: 'Is a KRA penalty waiver guaranteed?',
+        a: 'No. Waiver approval is strictly at the discretion of KRA and subject to current tax laws and amnesty/remission guidelines. We ensure your application is properly filed and documented.',
       },
     ],
   },
@@ -596,50 +787,59 @@ export const SERVICES: KraService[] = [
     icon: 'receipt',
     name: 'eTIMS Onboarding',
     price: 200,
-    title: 'eTIMS Onboarding Kenya | eTIMS Registration & Setup | Mwash Cyber',
-    meta: 'Need eTIMS onboarding in Kenya? Mwash Cyber assists businesses with eTIMS registration, onboarding and setup. Service fee KES 200.',
+    turnaround: '30–60 minutes',
+    title: 'KRA eTIMS Onboarding Kenya | Register & Set Up eTIMS Business | Mwash Cyber',
+    meta: 'Need KRA eTIMS onboarding in Kenya? Mwash Cyber helps small businesses, freelancers, and companies register and set up eTIMS Lite/Online for KES 200.',
     keywords: [
       'eTIMS onboarding Kenya',
       'KRA eTIMS registration',
-      'eTIMS setup small business',
-      'eTIMS Lite Kenya',
-      'Mwash Cyber eTIMS',
+      'eTIMS Lite for small business Kenya',
+      'how to register for eTIMS on eCitizen',
+      'Mwash Cyber eTIMS setup',
     ],
     h1: 'eTIMS Onboarding & Registration Assistance',
     intro:
-      'Need help getting started with eTIMS? Mwash Cyber assists businesses and taxpayers with eTIMS onboarding and the applicable registration process.',
+      'Need to issue eTIMS-compliant tax invoices for corporate clients, tenders, or business expenses? Mwash Cyber helps small businesses, sole traders, freelancers, and companies complete KRA eTIMS onboarding.',
     description:
-      'eTIMS is part of Kenya’s electronic tax invoicing environment. We help businesses navigate the onboarding process and understand the information required for setup.',
+      'KRA’s Electronic Tax Invoice Management System (eTIMS) applies to both VAT-registered and non-VAT-registered businesses in Kenya—including small traders, service providers, and consultants whose corporate clients require eTIMS invoices to claim deductible expenses. We help you select the right eTIMS channel (eTIMS Lite via *222#, eCitizen portal, or Online Portal) and complete onboarding smoothly.',
+    deadlineNote:
+      'Corporate clients and government agencies increasingly require eTIMS-generated invoices before processing supplier payments.',
+    commonIssues: [
+      'Choosing between eTIMS Lite (USSD/Web), Online Portal, and Client software',
+      'Non-VAT small businesses needing eTIMS invoices for corporate clients',
+      'Linking your eCitizen / iTax profile properly during eTIMS sign-up',
+      'Generating your first eTIMS invoice and configuring business details',
+    ],
     who: [
-      'Small businesses',
-      'Sole traders',
-      'Companies',
-      'Businesses that need assistance with eTIMS onboarding',
+      'Small businesses, shops, and service providers (VAT and non-VAT)',
+      'Freelancers, consultants, and contractors invoicing companies',
+      'Limited Companies (Ltd) and Partnerships setting up eTIMS',
+      'Suppliers onboarding onto eTIMS for tender compliance',
     ],
     requirements: [
       'Your National ID',
       'Your KRA PIN (if you do not have your PIN, check using your National ID in the Mwash KRA PIN Checker)',
-      'Business details and contact information',
-      'Other information required during eTIMS onboarding',
+      'Business name, location, and active email / mobile number',
+      'Access to your iTax / eCitizen credentials for verification',
     ],
     steps: [
-      'Contact Mwash Cyber',
-      'Confirm your business details',
-      'We assist with the eTIMS onboarding process',
-      'Complete the applicable setup and confirmation',
+      'Submit your business name, National ID, and KRA PIN in our form or WhatsApp',
+      'We help select the right eTIMS solution for your business size',
+      'We guide and complete the KRA eTIMS registration and onboarding process',
+      'Confirm your eTIMS portal is active so you can start issuing compliant invoices',
     ],
     faqs: [
       {
-        q: 'What is eTIMS?',
-        a: 'eTIMS is an electronic tax invoicing system used within Kenya’s tax administration environment.',
+        q: 'Do non-VAT small businesses need eTIMS in Kenya?',
+        a: 'Yes. Businesses without VAT obligations still use eTIMS (such as eTIMS Lite or Online Portal) when invoicing corporate clients or keeping compliant business expense records.',
       },
       {
-        q: 'How much is eTIMS onboarding assistance?',
-        a: 'Mwash Cyber charges KES 200 for eTIMS onboarding assistance.',
+        q: 'How much does eTIMS onboarding assistance cost?',
+        a: 'Mwash Cyber charges KES 200 for eTIMS onboarding and setup assistance.',
       },
       {
-        q: 'Can you help a small business with eTIMS?',
-        a: 'Yes. We assist small businesses, sole traders and companies with the applicable onboarding process.',
+        q: 'Can I use eTIMS on my smartphone without buying a POS machine?',
+        a: 'Yes. Non-VAT and small businesses can use eTIMS Lite via web/eCitizen or USSD (*222#) without purchasing dedicated hardware.',
       },
     ],
   },
@@ -656,6 +856,30 @@ export const SERVICE_CATEGORIES = [
 export function getServiceBySlug(slug: string): KraService | undefined {
   const normalized = slug.replace(/^\/+|\/+$/g, '').toLowerCase();
   return SERVICES.find((s) => s.slug === normalized);
+}
+
+export function resolveLegacySlugRedirect(slugInput: string): string | null {
+  const cleaned = slugInput
+    .replace(/^\/+|\/+$/g, '')
+    .replace(/\.php$/i, '')
+    .toLowerCase();
+
+  if (cleaned.startsWith('services/') || cleaned.startsWith('service/')) {
+    const inner = cleaned.replace(/^services?\//, '');
+    if (getServiceBySlug(inner)) return inner;
+    if (LEGACY_SLUG_ALIASES[inner]) return LEGACY_SLUG_ALIASES[inner];
+  }
+
+  if (LEGACY_SLUG_ALIASES[cleaned]) {
+    return LEGACY_SLUG_ALIASES[cleaned];
+  }
+
+  // If original input ended with .php and stripped slug is a real service, redirect to clean slug
+  if (slugInput.toLowerCase().endsWith('.php') && getServiceBySlug(cleaned)) {
+    return cleaned;
+  }
+
+  return null;
 }
 
 export function getRelatedServices(slug: string): KraService[] {
@@ -724,12 +948,14 @@ export function buildJsonLdGraph(
 ) {
   const rootUrl = getSiteUrl('', baseUrl);
   const checkerUrl = SITE_CONFIG.KRA_CHECKER_URL;
+  const ogImageUrl = getSiteUrl('api/og', baseUrl);
 
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'WebSite',
       '@id': `${rootUrl}#website`,
       name: SITE_CONFIG.SITE_NAME,
+      alternateName: 'Mwash Cyber KRA Services Kenya',
       url: rootUrl,
       inLanguage: 'en-KE',
       publisher: {
@@ -767,14 +993,16 @@ export function buildJsonLdGraph(
       '@type': 'ProfessionalService',
       '@id': `${rootUrl}#business`,
       name: SITE_CONFIG.BUSINESS_NAME,
-      alternateName: SITE_CONFIG.SITE_NAME,
+      alternateName: [SITE_CONFIG.SITE_NAME, 'Mwash Cyber KRA Ushuru Mashinani Service Partner'],
       url: rootUrl,
+      image: ogImageUrl,
       sameAs: [checkerUrl],
       telephone: `+${SITE_CONFIG.WHATSAPP_NUMBER}`,
       priceRange: 'KES 100 - KES 500',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Nairobi',
+        addressRegion: 'Nairobi County',
         addressCountry: 'KE',
       },
       geo: {
@@ -785,6 +1013,13 @@ export function buildJsonLdGraph(
       areaServed: {
         '@type': 'Country',
         name: 'Kenya',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: `+${SITE_CONFIG.WHATSAPP_NUMBER}`,
+        contactType: 'customer service',
+        areaServed: 'KE',
+        availableLanguage: ['English', 'Swahili'],
       },
       availableLanguage: ['English', 'Swahili'],
       openingHoursSpecification: [
@@ -821,27 +1056,49 @@ export function buildJsonLdGraph(
   ];
 
   if (!service) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${rootUrl}#faq`,
-      mainEntity: HOME_FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.a,
-        },
-      })),
-    });
+    graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': `${rootUrl}#webpage`,
+        url: rootUrl,
+        name: 'KRA Services Kenya | KRA PIN, Returns, TCC, eTIMS | Mwash Cyber',
+        isPartOf: { '@id': `${rootUrl}#website` },
+        about: { '@id': `${rootUrl}#business` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
+        inLanguage: 'en-KE',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${rootUrl}#faq`,
+        mainEntity: HOME_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.a,
+          },
+        })),
+      }
+    );
   } else {
     const canonical = getSiteUrl(service.slug, baseUrl);
     graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: service.title,
+        isPartOf: { '@id': `${rootUrl}#website` },
+        about: { '@id': `${canonical}#service` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
+        inLanguage: 'en-KE',
+      },
       {
         '@type': 'Service',
         '@id': `${canonical}#service`,
         name: service.name,
         serviceType: service.name,
-        description: service.description,
+        description: `${service.intro} ${service.description}`,
         url: canonical,
         provider: {
           '@id': `${rootUrl}#business`,
@@ -857,6 +1114,7 @@ export function buildJsonLdGraph(
           '@type': 'Offer',
           price: String(service.price),
           priceCurrency: 'KES',
+          availability: 'https://schema.org/InStock',
           url: canonical,
         },
       },
@@ -933,6 +1191,7 @@ export function generateRobotsTxt(baseUrl?: string): string {
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/inquiries',
+    'Disallow: /api/status',
     '',
     'User-agent: Googlebot',
     'Allow: /',

@@ -61,12 +61,15 @@ async function ensureTables(pool: Pool): Promise<void> {
       icon VARCHAR(64) NOT NULL,
       name VARCHAR(180) NOT NULL,
       price INTEGER NOT NULL,
+      turnaround VARCHAR(120) NOT NULL DEFAULT 'Same day',
       title TEXT NOT NULL,
       meta TEXT NOT NULL,
       keywords JSONB NOT NULL DEFAULT '[]'::jsonb,
       h1 TEXT NOT NULL,
       intro TEXT NOT NULL,
       description TEXT NOT NULL,
+      deadline_note TEXT NOT NULL DEFAULT '',
+      common_issues JSONB NOT NULL DEFAULT '[]'::jsonb,
       who JSONB NOT NULL DEFAULT '[]'::jsonb,
       requirements JSONB NOT NULL DEFAULT '[]'::jsonb,
       steps JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -76,6 +79,9 @@ async function ensureTables(pool: Pool): Promise<void> {
     );
 
     ALTER TABLE services ADD COLUMN IF NOT EXISTS keywords JSONB NOT NULL DEFAULT '[]'::jsonb;
+    ALTER TABLE services ADD COLUMN IF NOT EXISTS turnaround VARCHAR(120) NOT NULL DEFAULT 'Same day';
+    ALTER TABLE services ADD COLUMN IF NOT EXISTS deadline_note TEXT NOT NULL DEFAULT '';
+    ALTER TABLE services ADD COLUMN IF NOT EXISTS common_issues JSONB NOT NULL DEFAULT '[]'::jsonb;
 
     CREATE TABLE IF NOT EXISTS service_inquiries (
       id BIGSERIAL PRIMARY KEY,
@@ -119,7 +125,7 @@ export async function getCatalogServices(): Promise<{
   try {
     await ensureTables(pool);
     const { rows } = await pool.query(`
-      SELECT slug, category, icon, name, price, title, meta, keywords, h1, intro, description, who, requirements, steps, faqs
+      SELECT slug, category, icon, name, price, turnaround, title, meta, keywords, h1, intro, description, deadline_note, common_issues, who, requirements, steps, faqs
       FROM services
       ORDER BY sort_order ASC, name ASC
     `);
@@ -127,21 +133,29 @@ export async function getCatalogServices(): Promise<{
     if (rows.length > 0) {
       const mapped: KraService[] = rows.map((row) => {
         const staticMatch = SERVICES.find((s) => s.slug === String(row.slug));
-        const rowKeywords = Array.isArray(row.keywords) && row.keywords.length > 0
-          ? row.keywords
-          : staticMatch?.keywords ?? [];
+        const rowKeywords =
+          Array.isArray(row.keywords) && row.keywords.length > 0
+            ? row.keywords
+            : staticMatch?.keywords ?? [];
+        const rowIssues =
+          Array.isArray(row.common_issues) && row.common_issues.length > 0
+            ? row.common_issues
+            : staticMatch?.commonIssues ?? [];
         return {
           slug: String(row.slug),
           category: row.category,
           icon: String(row.icon),
           name: String(row.name),
           price: Number(row.price),
+          turnaround: String(row.turnaround || staticMatch?.turnaround || 'Same day'),
           title: String(row.title),
           meta: String(row.meta),
           keywords: rowKeywords,
           h1: String(row.h1),
           intro: String(row.intro),
           description: String(row.description),
+          deadlineNote: String(row.deadline_note || staticMatch?.deadlineNote || ''),
+          commonIssues: rowIssues,
           who: Array.isArray(row.who) ? row.who : [],
           requirements: Array.isArray(row.requirements) ? row.requirements : [],
           steps: Array.isArray(row.steps) ? row.steps : [],
@@ -157,8 +171,8 @@ export async function getCatalogServices(): Promise<{
       const s = SERVICES[i];
       await pool.query(
         `
-          INSERT INTO services (slug, category, icon, name, price, title, meta, keywords, h1, intro, description, who, requirements, steps, faqs, sort_order)
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, $11, $12::jsonb, $13::jsonb, $14::jsonb, $15::jsonb, $16)
+          INSERT INTO services (slug, category, icon, name, price, turnaround, title, meta, keywords, h1, intro, description, deadline_note, common_issues, who, requirements, steps, faqs, sort_order)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11, $12, $13, $14::jsonb, $15::jsonb, $16::jsonb, $17::jsonb, $18::jsonb, $19)
           ON CONFLICT (slug) DO NOTHING
         `,
         [
@@ -167,12 +181,15 @@ export async function getCatalogServices(): Promise<{
           s.icon,
           s.name,
           s.price,
+          s.turnaround,
           s.title,
           s.meta,
           JSON.stringify(s.keywords),
           s.h1,
           s.intro,
           s.description,
+          s.deadlineNote,
+          JSON.stringify(s.commonIssues),
           JSON.stringify(s.who),
           JSON.stringify(s.requirements),
           JSON.stringify(s.steps),

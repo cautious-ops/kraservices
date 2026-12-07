@@ -342,6 +342,7 @@ export function QuickRequestForm({ services, defaultSlug }: QuickRequestFormProp
   }, [defaultSlug]);
 
   const activeFields = SERVICE_FIELDS[serviceSlug] || [];
+  const selectedService = services.find((s) => s.slug === serviceSlug);
 
   const handleServiceChange = (nextSlug: string) => {
     setServiceSlug(nextSlug);
@@ -510,7 +511,14 @@ export function QuickRequestForm({ services, defaultSlug }: QuickRequestFormProp
       className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
       noValidate
     >
-      <h3 className="text-lg font-bold text-slate-900">Submit Service Details</h3>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-lg font-bold text-slate-900">Submit Service Details</h3>
+        {selectedService && (
+          <span className="font-mono text-sm font-bold text-emerald-700 tabular-nums">
+            KES {selectedService.price.toLocaleString('en-KE')} · {selectedService.turnaround}
+          </span>
+        )}
+      </div>
       <p className="mt-1 text-sm text-slate-600">
         Fill in the required information for your selected KRA service. Never share your iTax
         password here.

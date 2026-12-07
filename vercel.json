@@ -3,9 +3,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "functions": {
     "api/*.ts": {
-      "includeFiles": "dist/index.html"
+      "includeFiles": "dist/_template.html"
     }
   },
   "headers": [
@@ -40,6 +41,10 @@
     {
       "source": "/robots.txt",
       "destination": "/api/robots"
+    },
+    {
+      "source": "/",
+      "destination": "/api/render?slug="
     },
     {
       "source": "/index.php",

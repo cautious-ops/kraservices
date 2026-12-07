@@ -1,13 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { getCatalogServices } from '../lib/db.ts';
-import { getSiteUrl } from '../src/data/services.ts';
+import { SITE_CONFIG, getSiteUrl } from '../src/data/services.ts';
 
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  const host = req.headers.host;
-  const proto = (req.headers['x-forwarded-proto'] as string) || 'https';
-  const baseUrl =
-    process.env.SITE_URL || (host && !host.includes('localhost') ? `${proto}://${host}` : undefined);
-
+export default async function handler(_req: IncomingMessage, res: ServerResponse) {
+  const baseUrl = process.env.SITE_URL || SITE_CONFIG.SITE_URL;
   const { services } = await getCatalogServices();
   const lastmod = new Date().toISOString().split('T')[0];
 
