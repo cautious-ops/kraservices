@@ -34,6 +34,13 @@ export function ServiceDetailView({
   onNavigate,
 }: ServiceDetailViewProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const turnaround = service.turnaround || 'Under 10 mins';
+  const commonIssues = Array.isArray(service.commonIssues) ? service.commonIssues : [];
+  const who = Array.isArray(service.who) ? service.who : [];
+  const requirements = Array.isArray(service.requirements) ? service.requirements : [];
+  const steps = Array.isArray(service.steps) ? service.steps : [];
+  const faqs = Array.isArray(service.faqs) ? service.faqs : [];
+  const safeRelatedServices = Array.isArray(relatedServices) ? relatedServices : [];
 
   const handleLink = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
     event.preventDefault();
@@ -102,7 +109,7 @@ export function ServiceDetailView({
                 <span className="mx-2 text-slate-600" aria-hidden="true">
                   ·
                 </span>
-                <span className="font-medium text-slate-300">{service.turnaround}</span>
+                <span className="font-medium text-slate-300">{turnaround}</span>
               </p>
 
               <h1 className="mt-3 text-balance text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
@@ -152,7 +159,7 @@ export function ServiceDetailView({
                   KES {service.price.toLocaleString('en-KE')}
                 </div>
                 <p className="mt-2 text-sm text-emerald-400 font-medium">
-                  Estimated turnaround: {service.turnaround}
+                  Estimated turnaround: {turnaround}
                 </p>
               </div>
 
@@ -211,14 +218,14 @@ export function ServiceDetailView({
               </article>
 
               {/* Common Issues We Help Resolve */}
-              {service.commonIssues.length > 0 && (
+              {commonIssues.length > 0 && (
                 <div>
                   <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                     Common Issues We Help Resolve
                   </h2>
                   <div className="mt-3.5 rounded-2xl border border-slate-200 bg-white p-6 sm:mt-4 sm:p-8">
                     <ul className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
-                      {service.commonIssues.map((issue) => (
+                      {commonIssues.map((issue) => (
                         <li key={issue} className="flex items-start gap-3">
                           <Check
                             className="mt-1 h-4 w-4 shrink-0 text-emerald-600"
@@ -239,7 +246,7 @@ export function ServiceDetailView({
                 </h2>
                 <div className="mt-3.5 rounded-2xl border border-slate-200 bg-white p-6 sm:mt-4 sm:p-8">
                   <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base">
-                    {service.who.map((item) => (
+                    {who.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
@@ -253,7 +260,7 @@ export function ServiceDetailView({
                 </h2>
                 <div className="mt-3.5 rounded-2xl border border-slate-200 bg-white p-6 sm:mt-4 sm:p-8">
                   <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base">
-                    {service.requirements.map((item) => (
+                    {requirements.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
@@ -288,7 +295,7 @@ export function ServiceDetailView({
                 </h2>
                 <div className="mt-3.5 rounded-2xl border border-slate-200 bg-white p-6 sm:mt-4 sm:p-8">
                   <ol className="space-y-4">
-                    {service.steps.map((step, index) => (
+                    {steps.map((step, index) => (
                       <li key={step} className="flex items-start gap-4">
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-mono text-xs font-bold text-slate-800 tabular-nums">
                           0{index + 1}
@@ -308,7 +315,7 @@ export function ServiceDetailView({
                   Frequently Asked Questions
                 </h2>
                 <div className="mt-3.5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white sm:mt-4">
-                  {service.faqs.map((faq, index) => {
+                  {faqs.map((faq, index) => {
                     const isOpen = openFaqIndex === index;
                     return (
                       <div key={faq.q} className="px-5 py-3.5 sm:px-8 sm:py-4">
@@ -355,7 +362,7 @@ export function ServiceDetailView({
                   <span className="mx-2 text-slate-600" aria-hidden="true">
                     ·
                   </span>
-                  <span>Turnaround: {service.turnaround}</span>
+                  <span>Turnaround: {turnaround}</span>
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
@@ -399,7 +406,7 @@ export function ServiceDetailView({
                   </div>
                   <div className="flex items-baseline justify-between text-xs">
                     <span className="text-slate-500">Turnaround</span>
-                    <span className="font-semibold text-emerald-700">{service.turnaround}</span>
+                    <span className="font-semibold text-emerald-700">{turnaround}</span>
                   </div>
                 </div>
 
@@ -448,7 +455,7 @@ export function ServiceDetailView({
               Other KRA Services
             </h2>
             <div className="mt-5 grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {relatedServices.map((related) => (
+              {safeRelatedServices.map((related) => (
                 <article
                   key={related.slug}
                   className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md hover:shadow-slate-900/5 active:scale-[0.99]"
@@ -479,7 +486,9 @@ export function ServiceDetailView({
                       <span className="block font-mono text-sm font-bold text-slate-900 tabular-nums">
                         KES {related.price.toLocaleString('en-KE')}
                       </span>
-                      <span className="text-[11px] text-slate-500">{related.turnaround}</span>
+                      <span className="text-[11px] text-slate-500">
+                        {related.turnaround || 'Under 10 mins'}
+                      </span>
                     </div>
                     <span className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
                       <span>View</span>

@@ -13,6 +13,7 @@ import {
   getServiceBySlug,
   getSiteUrl,
   getWhatsAppUrl,
+  normalizeService,
   resolveLegacySlugRedirect,
   type BusinessStatus,
   type KraService,
@@ -52,8 +53,8 @@ export default function App() {
     fetch('/api/services')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (active && data?.services?.length) {
-          setServices(data.services);
+        if (active && Array.isArray(data?.services) && data.services.length > 0) {
+          setServices(data.services.map((item: Partial<KraService>) => normalizeService(item)));
         }
       })
       .catch(() => undefined);
@@ -99,14 +100,14 @@ export default function App() {
     const metaDescription = isNotFound
       ? 'The requested KRA service page could not be found. Browse Mwash Cyber KRA services.'
       : isHome
-        ? 'Mwash Cyber is a KRA Ushuru Mashinani Service Partner in Kenya. Fast same-day KRA PIN registration, email change, nil returns, P9 returns, TCC, penalty waivers & eTIMS from KES 100.'
+        ? 'Mwash Cyber is a KRA Ushuru Mashinani Service Partner in Kenya. Fast KRA PIN registration, email change, nil returns, P9 returns, TCC, penalty waivers & eTIMS in under 10 minutes from KES 100.'
         : currentService!.meta;
 
     const metaKeywords = isNotFound
       ? 'KRA services Kenya, Mwash Cyber'
       : isHome
         ? 'KRA services Kenya, KRA PIN registration, KRA PIN retrieval, KRA email change, KRA nil returns, P9 returns Kenya, KRA TCC application, KRA penalty waiver, eTIMS onboarding, KRA PIN checker, Mwash Cyber'
-        : currentService!.keywords.join(', ');
+        : (currentService!.keywords ?? []).join(', ');
 
     const canonicalUrl = isHome ? getSiteUrl('') : getSiteUrl(slug);
 

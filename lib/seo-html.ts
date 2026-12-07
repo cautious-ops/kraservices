@@ -99,7 +99,7 @@ function renderStaticFallbackBody(
             <span style="font-size:13px;color:#cbd5e1;">Official taxpayer support desk by ${escapeHtml(SITE_CONFIG.BUSINESS_NAME)} · ${escapeHtml(SITE_CONFIG.BUSINESS_LOCATION)}</span>
           </div>
           <h1>KRA Services in Kenya Made Easier</h1>
-          <p style="font-size:17px;color:#334155;max-width:720px;">Get fast, same-day assistance with KRA PIN registration, PIN retrieval, KRA iTax email changes, nil returns, P9 returns, Tax Compliance Certificates, penalty waivers, and eTIMS onboarding.</p>
+          <p style="font-size:17px;color:#334155;max-width:720px;">Get fast assistance in under 10 minutes with KRA PIN registration, PIN retrieval, KRA iTax email changes, nil returns, P9 returns, Tax Compliance Certificates, penalty waivers, and eTIMS onboarding.</p>
           <p style="font-size:14px;color:#475569;">${escapeHtml(SITE_CONFIG.BUSINESS_HOURS)} · ${escapeHtml(status.label)}</p>
           <p style="margin:20px 0;">
             <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}" style="color:#1d4ed8;font-weight:600;">Verify your KRA PIN using your National ID in Mwash KRA PIN Checker</a>
@@ -166,7 +166,7 @@ function renderStaticFallbackBody(
       <h1>${escapeHtml(service.h1)}</h1>
       <p style="font-size:17px;color:#334155;">${escapeHtml(service.intro)}</p>
       <p>${escapeHtml(service.description)}</p>
-      <p><strong>Service Fee:</strong> KES ${service.price.toLocaleString('en-KE')} · <strong>Turnaround:</strong> ${escapeHtml(service.turnaround)} · ${escapeHtml(status.label)}</p>
+      <p><strong>Service Fee:</strong> KES ${service.price.toLocaleString('en-KE')} · <strong>Turnaround:</strong> ${escapeHtml(service.turnaround || 'Under 10 mins')} · ${escapeHtml(status.label)}</p>
       ${service.deadlineNote ? `<p><strong>Deadline &amp; Penalty Guide:</strong> ${escapeHtml(service.deadlineNote)}</p>` : ''}
       <p>
         <a href="${escapeHtml(getWhatsAppUrl(service.name))}">Get Assistance on WhatsApp</a>
@@ -174,16 +174,16 @@ function renderStaticFallbackBody(
         <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}">Check KRA PIN with ID in Mwash KRA PIN Checker</a>
       </p>
       <h2>Who Is This Service For?</h2>
-      <ul>${service.who.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+      <ul>${(service.who ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
       <h2>Common Issues We Help Resolve</h2>
-      <ul>${service.commonIssues.map((issue) => `<li>${escapeHtml(issue)}</li>`).join('')}</ul>
+      <ul>${(service.commonIssues ?? []).map((issue) => `<li>${escapeHtml(issue)}</li>`).join('')}</ul>
       <h2>What You May Need</h2>
-      <ul>${service.requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+      <ul>${(service.requirements ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
       <p>Don&apos;t have your KRA PIN? <a href="${escapeHtml(SITE_CONFIG.KRA_CHECKER_URL)}">Check and verify your KRA PIN using your National ID in Mwash KRA PIN Checker</a>.</p>
       <h2>How the Service Works</h2>
-      <ol>${service.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+      <ol>${(service.steps ?? []).map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
       <h2>Frequently Asked Questions</h2>
-      ${service.faqs.map((faq) => `<h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p>`).join('')}
+      ${(service.faqs ?? []).map((faq) => `<h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p>`).join('')}
       <h2>Other KRA Services</h2>
       <ul>${related.map((r) => `<li><a href="${escapeHtml(getSiteUrl(r.slug, baseUrl))}">${escapeHtml(r.name)} (KES ${r.price})</a></li>`).join('')}</ul>
     </main>
@@ -212,14 +212,14 @@ export function injectRouteSeo(
   const metaDescription = isNotFound
     ? 'The requested KRA service page could not be found. Browse Mwash Cyber KRA services.'
     : isHome
-      ? 'Mwash Cyber is a KRA Ushuru Mashinani Service Partner in Kenya. Fast same-day KRA PIN registration, email change, nil returns, P9 returns, TCC, penalty waivers & eTIMS from KES 100.'
+      ? 'Mwash Cyber is a KRA Ushuru Mashinani Service Partner in Kenya. Fast KRA PIN registration, email change, nil returns, P9 returns, TCC, penalty waivers & eTIMS in under 10 minutes from KES 100.'
       : service!.meta;
 
   const metaKeywords = isNotFound
     ? 'KRA services Kenya, Mwash Cyber'
     : isHome
       ? 'KRA services Kenya, KRA PIN registration, KRA PIN retrieval, KRA email change, KRA nil returns, P9 returns Kenya, KRA TCC application, KRA penalty waiver, eTIMS onboarding, KRA PIN checker, Mwash Cyber'
-      : service!.keywords.join(', ');
+      : (service!.keywords ?? []).join(', ');
 
   const canonical = isHome ? getSiteUrl('', baseUrl) : getSiteUrl(cleanSlug, baseUrl);
   const robots = isNotFound

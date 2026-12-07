@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS services (
   icon VARCHAR(64) NOT NULL,
   name VARCHAR(180) NOT NULL,
   price INTEGER NOT NULL,
-  turnaround VARCHAR(120) NOT NULL DEFAULT 'Same day',
+  turnaround VARCHAR(120) NOT NULL DEFAULT 'Under 10 mins',
   title TEXT NOT NULL,
   meta TEXT NOT NULL,
   keywords JSONB NOT NULL DEFAULT '[]'::jsonb,

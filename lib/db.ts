@@ -61,7 +61,7 @@ async function ensureTables(pool: Pool): Promise<void> {
       icon VARCHAR(64) NOT NULL,
       name VARCHAR(180) NOT NULL,
       price INTEGER NOT NULL,
-      turnaround VARCHAR(120) NOT NULL DEFAULT 'Same day',
+      turnaround VARCHAR(120) NOT NULL DEFAULT 'Under 10 mins',
       title TEXT NOT NULL,
       meta TEXT NOT NULL,
       keywords JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -79,7 +79,7 @@ async function ensureTables(pool: Pool): Promise<void> {
     );
 
     ALTER TABLE services ADD COLUMN IF NOT EXISTS keywords JSONB NOT NULL DEFAULT '[]'::jsonb;
-    ALTER TABLE services ADD COLUMN IF NOT EXISTS turnaround VARCHAR(120) NOT NULL DEFAULT 'Same day';
+    ALTER TABLE services ADD COLUMN IF NOT EXISTS turnaround VARCHAR(120) NOT NULL DEFAULT 'Under 10 mins';
     ALTER TABLE services ADD COLUMN IF NOT EXISTS deadline_note TEXT NOT NULL DEFAULT '';
     ALTER TABLE services ADD COLUMN IF NOT EXISTS common_issues JSONB NOT NULL DEFAULT '[]'::jsonb;
 
@@ -147,7 +147,7 @@ export async function getCatalogServices(): Promise<{
           icon: String(row.icon),
           name: String(row.name),
           price: Number(row.price),
-          turnaround: String(row.turnaround || staticMatch?.turnaround || 'Same day'),
+          turnaround: String(row.turnaround || staticMatch?.turnaround || 'Under 10 mins'),
           title: String(row.title),
           meta: String(row.meta),
           keywords: rowKeywords,

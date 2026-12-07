@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { getCatalogServices } from '../lib/db.ts';
+import { normalizeService } from '../src/data/services.ts';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url || '/', 'http://localhost');
@@ -7,7 +8,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const category = url.searchParams.get('category')?.trim();
   const q = url.searchParams.get('q')?.trim().toLowerCase();
 
-  const { services, source } = await getCatalogServices();
+  const { services: rawServices, source } = await getCatalogServices();
+  const services = rawServices.map((s) => normalizeService(s));
 
   if (slug) {
     const match = services.find((s) => s.slug === slug);
@@ -20,7 +22,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     res.statusCode = 200;
     res.setHeader('Content-Type', 'application/json; charset=UTF-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
     res.end(JSON.stringify({ service: match, source }));
     return;
   }
@@ -43,6 +45,6 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/json; charset=UTF-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   res.end(JSON.stringify({ services: filtered, total: filtered.length, source }));
 }

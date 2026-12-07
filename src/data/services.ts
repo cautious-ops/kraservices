@@ -131,7 +131,7 @@ export const HOME_FAQS: ServiceFaq[] = [
   },
   {
     q: 'How much do Mwash Cyber KRA services cost and how fast is turnaround?',
-    a: 'Most services are completed same day within 15 to 30 minutes (subject to iTax system availability). Service assistance fees are KES 100 for KRA PIN registration, PIN retrieval, nil returns, individual returns, and TCC applications; KES 150 for iTax email changes and P9 returns; KES 200 for waivers and eTIMS onboarding; KES 300 for business returns; and KES 500 for company annual returns.',
+    a: 'All KRA service requests are handled in under 10 minutes (typically 5–9 minutes, subject to iTax portal availability). Service assistance fees are KES 100 for KRA PIN registration, PIN retrieval, nil returns, individual returns, and TCC applications; KES 150 for iTax email changes and P9 returns; KES 200 for waivers and eTIMS onboarding; KES 300 for business returns; and KES 500 for company annual returns.',
   },
   {
     q: 'Can I access Mwash Cyber KRA services outside Nairobi?',
@@ -146,7 +146,7 @@ export const SERVICES: KraService[] = [
     icon: 'id-card',
     name: 'KRA PIN Registration',
     price: 100,
-    turnaround: '15–30 mins (same day)',
+    turnaround: 'Under 10 mins (5–9 mins)',
     title: 'KRA PIN Registration Kenya | Apply & Get Your KRA PIN Online | Mwash Cyber',
     meta: 'Need a KRA PIN in Kenya? Mwash Cyber helps Kenyan citizens, students, and businesses apply for a KRA PIN on iTax and get the PIN certificate same day for KES 100.',
     keywords: [
@@ -195,7 +195,7 @@ export const SERVICES: KraService[] = [
       },
       {
         q: 'How long does it take to get my KRA PIN certificate?',
-        a: 'Most individual KRA PIN registrations are completed within 15 to 30 minutes during our operating hours (8:00 AM – 9:30 PM EAT), depending on iTax system availability.',
+        a: 'Individual KRA PIN registrations are completed in under 10 minutes during our operating hours (8:00 AM – 9:30 PM EAT), depending on iTax system availability.',
       },
       {
         q: 'What if the system says my National ID already has a KRA PIN?',
@@ -213,7 +213,7 @@ export const SERVICES: KraService[] = [
     icon: 'file-check',
     name: 'KRA PIN Retrieval',
     price: 100,
-    turnaround: '15–30 mins (same day)',
+    turnaround: 'Under 10 mins (5–8 mins)',
     title: 'KRA PIN Retrieval Kenya | Recover & Download KRA PIN Certificate | Mwash Cyber',
     meta: 'Lost your KRA PIN or certificate? Get fast KRA PIN retrieval in Kenya from Mwash Cyber. Check with your National ID and download your certificate for KES 100.',
     keywords: [
@@ -269,7 +269,7 @@ export const SERVICES: KraService[] = [
       },
       {
         q: 'How fast can I get my lost KRA PIN certificate?',
-        a: 'When your iTax email is active, retrieval takes about 15–30 minutes during working hours (8:00 AM – 9:30 PM EAT).',
+        a: 'When your iTax email is active, retrieval takes under 10 minutes during working hours (8:00 AM – 9:30 PM EAT).',
       },
     ],
   },
@@ -279,7 +279,7 @@ export const SERVICES: KraService[] = [
     icon: 'mail-check',
     name: 'KRA Email Change',
     price: 150,
-    turnaround: 'Same day (verification dependent)',
+    turnaround: 'Under 10 mins',
     title: 'KRA Email Change Kenya | Update iTax Email Address Without Old Email | Mwash Cyber',
     meta: 'Lost access to your old KRA iTax email? Mwash Cyber helps Kenyan taxpayers change their KRA PIN email address safely on iTax. Service fee KES 150.',
     keywords: [
@@ -331,7 +331,7 @@ export const SERVICES: KraService[] = [
       },
       {
         q: 'How long does a KRA iTax email change take?',
-        a: 'Many email updates are completed the same day, though final activation can depend on KRA verification queues and iTax portal availability.',
+        a: 'Your iTax email update is processed in under 10 minutes, though final activation can depend on KRA verification and iTax portal availability.',
       },
       {
         q: 'Will changing my email affect my KRA PIN number?',
@@ -345,7 +345,7 @@ export const SERVICES: KraService[] = [
     icon: 'file-text',
     name: 'KRA Nil Returns Filing',
     price: 100,
-    turnaround: '10–20 mins (same day)',
+    turnaround: 'Under 5 mins',
     title: 'KRA Nil Returns Filing Kenya | File Nil Returns Online Fast | Mwash Cyber',
     meta: 'File your KRA nil returns online in minutes with Mwash Cyber. Assistance for students, unemployed taxpayers, and dormant PINs in Kenya. Fee KES 100.',
     keywords: [
@@ -411,7 +411,7 @@ export const SERVICES: KraService[] = [
     icon: 'banknote',
     name: 'P9 Return Assistance',
     price: 150,
-    turnaround: '20–40 mins (same day)',
+    turnaround: 'Under 10 mins',
     title: 'KRA P9 Returns Kenya | File Income Tax Using P9 Form Online | Mwash Cyber',
     meta: 'Have your P9 form? Mwash Cyber assists employed Kenyans with accurate KRA P9 income tax return filing on iTax and delivers your filing receipt for KES 150.',
     keywords: [
@@ -477,7 +477,7 @@ export const SERVICES: KraService[] = [
     icon: 'user-check',
     name: 'Individual KRA Returns',
     price: 100,
-    turnaround: '20–40 mins (same day)',
+    turnaround: 'Under 10 mins',
     title: 'Individual KRA Returns Kenya | File Personal Income Tax Online | Mwash Cyber',
     meta: 'File your individual KRA income tax return in Kenya with Mwash Cyber. Assistance for employed, freelance, and self-employed individuals from KES 100.',
     keywords: [
@@ -538,7 +538,7 @@ export const SERVICES: KraService[] = [
     icon: 'store',
     name: 'Business KRA Returns',
     price: 300,
-    turnaround: 'Same day (1–3 hours)',
+    turnaround: 'Under 10 mins',
     title: 'Business KRA Returns Kenya | Turnover Tax, Sole Trader & VAT Filing | Mwash Cyber',
     meta: 'Need help filing business KRA returns in Kenya? Mwash Cyber assists sole proprietors, shops, and SMEs with Turnover Tax, IT1, and business tax filing for KES 300.',
     keywords: [
@@ -599,7 +599,7 @@ export const SERVICES: KraService[] = [
     icon: 'building-2',
     name: 'Company Annual Tax Return',
     price: 500,
-    turnaround: 'Same day (2–4 hours)',
+    turnaround: 'Under 10 mins',
     title: 'Company Annual Tax Return Kenya | Corporate KRA IT2C Filing | Mwash Cyber',
     meta: 'Need assistance with company annual KRA tax returns (IT2C) in Kenya? Mwash Cyber helps Limited Companies file nil or active corporate returns for KES 500.',
     keywords: [
@@ -660,7 +660,7 @@ export const SERVICES: KraService[] = [
     icon: 'award',
     name: 'KRA Tax Compliance Certificate',
     price: 100,
-    turnaround: '15–30 minutes (auto) / KRA review',
+    turnaround: 'Under 10 mins',
     title: 'KRA TCC Application Kenya | Apply & Download Tax Compliance Certificate | Mwash Cyber',
     meta: 'Need a KRA Tax Compliance Certificate (TCC) for a job, tender, or bank? Mwash Cyber helps check compliance gaps and apply for your KRA TCC for KES 100.',
     keywords: [
@@ -726,7 +726,7 @@ export const SERVICES: KraService[] = [
     icon: 'scale',
     name: 'KRA Waiver Application',
     price: 200,
-    turnaround: '30–60 minutes submission',
+    turnaround: 'Under 10 mins',
     title: 'KRA Waiver Application Kenya | Tax Penalty & Interest Waiver Help | Mwash Cyber',
     meta: 'Facing KRA late filing penalties or interest? Mwash Cyber assists Kenyan taxpayers with formal KRA penalty waiver applications on iTax. Fee KES 200.',
     keywords: [
@@ -787,7 +787,7 @@ export const SERVICES: KraService[] = [
     icon: 'receipt',
     name: 'eTIMS Onboarding',
     price: 200,
-    turnaround: '30–60 minutes',
+    turnaround: 'Under 10 mins',
     title: 'KRA eTIMS Onboarding Kenya | Register & Set Up eTIMS Business | Mwash Cyber',
     meta: 'Need KRA eTIMS onboarding in Kenya? Mwash Cyber helps small businesses, freelancers, and companies register and set up eTIMS Lite/Online for KES 200.',
     keywords: [
@@ -856,6 +856,39 @@ export const SERVICE_CATEGORIES = [
 export function getServiceBySlug(slug: string): KraService | undefined {
   const normalized = slug.replace(/^\/+|\/+$/g, '').toLowerCase();
   return SERVICES.find((s) => s.slug === normalized);
+}
+
+export function normalizeService(raw: Partial<KraService>): KraService {
+  const fallback = raw.slug ? getServiceBySlug(raw.slug) : undefined;
+  return {
+    slug: String(raw.slug ?? fallback?.slug ?? ''),
+    category: (raw.category ?? fallback?.category ?? 'KRA Compliance') as KraService['category'],
+    icon: String(raw.icon ?? fallback?.icon ?? 'file-text'),
+    name: String(raw.name ?? fallback?.name ?? ''),
+    price: Number(raw.price ?? fallback?.price ?? 100),
+    turnaround: String(raw.turnaround || fallback?.turnaround || 'Under 10 mins'),
+    title: String(raw.title ?? fallback?.title ?? ''),
+    meta: String(raw.meta ?? fallback?.meta ?? ''),
+    keywords:
+      Array.isArray(raw.keywords) && raw.keywords.length > 0
+        ? raw.keywords
+        : (fallback?.keywords ?? []),
+    h1: String(raw.h1 ?? fallback?.h1 ?? ''),
+    intro: String(raw.intro ?? fallback?.intro ?? ''),
+    description: String(raw.description ?? fallback?.description ?? ''),
+    deadlineNote: String(raw.deadlineNote ?? fallback?.deadlineNote ?? ''),
+    commonIssues:
+      Array.isArray(raw.commonIssues) && raw.commonIssues.length > 0
+        ? raw.commonIssues
+        : (fallback?.commonIssues ?? []),
+    who: Array.isArray(raw.who) && raw.who.length > 0 ? raw.who : (fallback?.who ?? []),
+    requirements:
+      Array.isArray(raw.requirements) && raw.requirements.length > 0
+        ? raw.requirements
+        : (fallback?.requirements ?? []),
+    steps: Array.isArray(raw.steps) && raw.steps.length > 0 ? raw.steps : (fallback?.steps ?? []),
+    faqs: Array.isArray(raw.faqs) && raw.faqs.length > 0 ? raw.faqs : (fallback?.faqs ?? []),
+  };
 }
 
 export function resolveLegacySlugRedirect(slugInput: string): string | null {
@@ -1088,6 +1121,8 @@ export function buildJsonLdGraph(
         '@id': `${canonical}#webpage`,
         url: canonical,
         name: service.title,
+        description: service.meta,
+        keywords: (service.keywords ?? []).join(', '),
         isPartOf: { '@id': `${rootUrl}#website` },
         about: { '@id': `${canonical}#service` },
         primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
@@ -1098,6 +1133,7 @@ export function buildJsonLdGraph(
         '@id': `${canonical}#service`,
         name: service.name,
         serviceType: service.name,
+        category: service.category,
         description: `${service.intro} ${service.description}`,
         url: canonical,
         provider: {
@@ -1123,11 +1159,11 @@ export function buildJsonLdGraph(
         '@id': `${canonical}#howto`,
         name: `How ${service.name} Works`,
         description: service.intro,
-        supply: service.requirements.map((req) => ({
+        supply: (service.requirements ?? []).map((req) => ({
           '@type': 'HowToSupply',
           name: req,
         })),
-        step: service.steps.map((stepText, idx) => ({
+        step: (service.steps ?? []).map((stepText, idx) => ({
           '@type': 'HowToStep',
           position: idx + 1,
           name: stepText,
@@ -1137,7 +1173,7 @@ export function buildJsonLdGraph(
       {
         '@type': 'FAQPage',
         '@id': `${canonical}#faq`,
-        mainEntity: service.faqs.map((faq) => ({
+        mainEntity: (service.faqs ?? []).map((faq) => ({
           '@type': 'Question',
           name: faq.q,
           acceptedAnswer: {

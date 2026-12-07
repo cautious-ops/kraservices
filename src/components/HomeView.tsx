@@ -105,9 +105,9 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               </h1>
 
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-                Get fast, same-day assistance with KRA PIN registration, PIN retrieval, iTax email
-                changes, nil returns, P9 returns, Tax Compliance Certificates, penalty waivers, and
-                eTIMS onboarding.
+                Get fast assistance in under 10 minutes with KRA PIN registration, PIN retrieval,
+                iTax email changes, nil returns, P9 returns, Tax Compliance Certificates, penalty
+                waivers, and eTIMS onboarding.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
@@ -163,7 +163,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
                   <div className="text-right">
                     <p className="text-xs font-medium text-slate-400">Turnaround</p>
                     <p className="mt-1 font-mono text-lg font-bold text-emerald-400 tabular-nums">
-                      Same Day
+                      Under 10 Mins
                     </p>
                   </div>
                 </div>
@@ -488,7 +488,7 @@ export function HomeView({ services, businessStatus, onNavigate }: HomeViewProps
               <h3 className="mt-5 text-lg font-bold text-slate-900">02. Instant WhatsApp Delivery</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 Receive your official KRA PIN certificate, filing acknowledgement receipt, or TCC PDF
-                directly on WhatsApp or email the same day.
+                directly on WhatsApp or email in under 10 minutes.
               </p>
             </div>
 
