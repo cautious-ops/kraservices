@@ -67,6 +67,22 @@
       />
     </noscript>
 
+    <!-- Critical Base Styles: Prevent white flash before CSS/JS loads -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #020617;
+        color: #f8fafc;
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        min-height: 100vh;
+      }
+    </style>
+
     <!-- Structured Data (Replaced dynamically per route by SSR/Serverless & SPA) -->
     <script id="json-ld-schema" type="application/ld+json">
       {
@@ -112,7 +128,7 @@
       }
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950">
+  <body class="bg-slate-950 text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
